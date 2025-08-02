@@ -1,6 +1,8 @@
+// for routing between the pages
+
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './pages/HomePage';
+import HomePage from './pages/HomePage';
 import Education from './pages/Education';
 import Skills from './pages/Skills';
 import Projects from './pages/Projects';
@@ -9,7 +11,7 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/education" element={<Education />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="/projects" element={<Projects />} />
