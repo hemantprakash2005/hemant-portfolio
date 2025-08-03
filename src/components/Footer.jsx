@@ -20,8 +20,8 @@ const Footer = () => {
 
         {/* 📱 Social Media Icons */}
         <div className="flex justify-center gap-5 text-3xl">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-            <FaInstagram className="hover:scale-110 transition backdrop-blur-sm bg-white/10 p-1.5 rounded-full shadow-md" />
+          <a href="mailto:hemantprakash2005@gmail.com" target="_blank" rel="noopener noreferrer">
+            <FaEnvelope className="hover:scale-110 transition backdrop-blur-sm bg-white/10 p-1.5 rounded-full shadow-md" />
           </a>
           <a href="https://www.linkedin.com/in/hemant-prakash-74381929b/" target="_blank" rel="noopener noreferrer">
             <FaLinkedin className="hover:scale-110 transition backdrop-blur-sm bg-white/10 p-1.5 rounded-full shadow-md" />
@@ -29,9 +29,10 @@ const Footer = () => {
           <a href="https://github.com/hemantprakash2005" target="_blank" rel="noopener noreferrer">
             <FaGithub className="hover:scale-110 transition backdrop-blur-sm bg-white/10 p-1.5 rounded-full shadow-md" />
           </a>
-          <a href="mailto:hemantprakash2005@gmail.com" target="_blank" rel="noopener noreferrer">
-            <FaEnvelope className="hover:scale-110 transition backdrop-blur-sm bg-white/10 p-1.5 rounded-full shadow-md" />
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <FaInstagram className="hover:scale-110 transition backdrop-blur-sm bg-white/10 p-1.5 rounded-full shadow-md" />
           </a>
+          
         </div>
 
         {/* Divider */}

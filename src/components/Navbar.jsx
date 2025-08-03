@@ -28,9 +28,11 @@ const Navbar = () => {
         <nav className="hidden md:flex space-x-6">
           <Link to="/" className="hover:text-green-300">Home</Link>
           <Link to ="/experience" className="hover:text-green-300">Experience</Link>
-          <Link to="/education" className="hover:text-green-300">Education</Link>
-          <Link to="/skills" className="hover:text-green-300">Skills</Link>
           <Link to="/projects" className="hover:text-green-300">Projects</Link>
+          <Link to="/skills" className="hover:text-green-300">Skills</Link>
+          <Link to="/education" className="hover:text-green-300">Education</Link>
+          <Link to="/certifications" className="hover:text-green-300">Certifications</Link>
+          <Link to="/languages" className="hover:text-green-300">Languages</Link>
           
         </nav>
 
@@ -51,9 +53,11 @@ const Navbar = () => {
         <div className="md:hidden mt-2 bg-gray-800 px-4 py-4 space-y-2">
           <Link to="/" className="block text-gray-300 hover:text-white">Home</Link>
           <Link to ="/experience" className="block text-gray-300 hover:text-white">Experience</Link>
-          <Link to="/education" className="block text-gray-300 hover:text-white">Education</Link>
-          <Link to="/skills" className="block text-gray-300 hover:text-white">Skills</Link>
           <Link to="/projects" className="block text-gray-300 hover:text-white">Projects</Link>
+          <Link to="/skills" className="block text-gray-300 hover:text-white">Skills</Link>
+          <Link to="/education" className="block text-gray-300 hover:text-white">Education</Link>
+          <Link to="/certifications" className="block text-gray-300 hover:text-white">Certifications</Link>
+          <Link to="/languages" className="block text-gray-300 hover:text-white">Langauages</Link>
         </div>
       )}
     </header>
