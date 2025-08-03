@@ -22,19 +22,25 @@ const HomePage = () => {
           
           {/* Left - Image + Button */}
           <div className="w-full md:w-1/2 flex flex-col items-center justify-center bg-black bg-opacity-20 p-4 gap-4">
-            <img
-              src={mainPicture}
-              alt="Hemant"
-              className="w-full h-auto max-h-64 md:max-h-[350px] object-cover rounded-xl shadow-md"
-            />
+            {/* Image Container */}
+            <div className="w-full h-full object-contain">
+              <img
+                src={mainPicture}
+                alt="Hemant"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Resume Button */}
             <a
               href={resume}
               download
-              className="mt-2 inline-block bg-green-500 hover:bg-green-600 text-white text-sm font-semibold py-2 px-4 rounded-lg shadow transition"
+              className="mt-3 inline-block bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-700 hover:via-green-800 hover:to-green-900 text-white font-semibold py-2 px-5 text-sm rounded-lg shadow-lg transition duration-300 border border-white/10 backdrop-blur-sm"
             >
               Download Resume
             </a>
           </div>
+
 
           {/* Right - Text */}
           <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
