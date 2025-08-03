@@ -11,6 +11,13 @@ import Languages from './pages/Languages';
 import LisCert from './pages/Liscene-Certification'
 
 function App() {
+  // Force full page reload on module updates in development
+  if (module.hot) {
+    module.hot.accept(() => {
+      window.location.reload();
+    });
+  }
+
   return (
     <Router>
       <Routes>
