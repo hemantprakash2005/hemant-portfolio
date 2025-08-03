@@ -1,15 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [opacity, setOpacity] = useState(1);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const footerRef = useRef(null);
+  const location = useLocation();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  // Handle scroll fade
+  // Handle scroll-based opacity
   useEffect(() => {
     const handleScroll = () => {
       if (!isFooterVisible) {
@@ -22,7 +23,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isFooterVisible]);
 
-  // Footer visibility observer
+  // Footer intersection detection
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -42,12 +43,12 @@ const Navbar = () => {
     };
   }, []);
 
-  // Don't render navbar if footer is visible
+  // If footer is visible, hide navbar entirely
   if (isFooterVisible) return null;
 
   return (
     <header
-      className="fixed top-0 w-full z-50 bg-gray-900 text-white shadow-md transition-opacity duration-500 ease-in-out"
+      className="fixed top-0 w-full z-50 bg-gray-900 text-white shadow-md transition-opacity duration-1000 ease-in-out"
       style={{ opacity }}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
@@ -61,9 +62,11 @@ const Navbar = () => {
           <span className="text-lg font-semibold">Hemant Prakash</span>
         </div>
 
-        {/* Right: Links */}
+        {/* Right: Nav Links */}
         <nav className="hidden md:flex space-x-6">
-          <Link to="/" className="hover:text-green-300">Home</Link>
+          {location.pathname !== '/' && (
+            <Link to="/" className="hover:text-green-300">Home</Link>
+          )}
           <Link to="/experience" className="hover:text-green-300">Experience</Link>
           <Link to="/projects" className="hover:text-green-300">Projects</Link>
           <Link to="/skills" className="hover:text-green-300">Skills</Link>
@@ -72,7 +75,7 @@ const Navbar = () => {
           <Link to="/languages" className="hover:text-green-300">Languages</Link>
         </nav>
 
-        {/* Mobile Menu Toggle */}
+        {/* Hamburger for mobile */}
         <button className="md:hidden" onClick={toggleMenu}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {isOpen ? (
@@ -84,10 +87,12 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Nav Menu */}
+      {/* Mobile menu */}
       {isOpen && (
         <div className="md:hidden bg-gray-800 px-4 py-3 space-y-2">
-          <Link to="/" className="block text-gray-300 hover:text-white">Home</Link>
+          {location.pathname !== '/' && (
+            <Link to="/" className="block text-gray-300 hover:text-white">Home</Link>
+          )}
           <Link to="/experience" className="block text-gray-300 hover:text-white">Experience</Link>
           <Link to="/projects" className="block text-gray-300 hover:text-white">Projects</Link>
           <Link to="/skills" className="block text-gray-300 hover:text-white">Skills</Link>
