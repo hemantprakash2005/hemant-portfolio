@@ -57,19 +57,13 @@ const ExperienceCard = ({
         {/* New feature: Location, Type, and Duration */}
         <div className="flex flex-col md:flex-row md:justify-between text-gray-400 text-sm mb-3">
           <p>
-            **Location:** {location}
-          </p>
-          <p>
-            **Type:** {type}
-          </p>
-          <p>
-            **Duration:** {durationMonths} months
+            {location} • {type}
           </p>
         </div>
 
         {/* Updated date format */}
         <p className="text-sm text-gray-400 italic mb-3">
-          {start.toLocaleDateString('en-GB')} — {end.toLocaleDateString('en-GB')}
+          {start.toLocaleDateString('en-GB')} — {end.toLocaleDateString('en-GB')} • {durationMonths} months
         </p>
 
         <p className={`text-base text-gray-300 mb-4 ${textAlignment}`}>{description}</p>

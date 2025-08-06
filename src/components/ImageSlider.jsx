@@ -34,7 +34,8 @@ const ImageSlider = ({ images }) => {
     );
   };
 
-  useEffect(() => {
+  useEffect(() => 
+  {
     const handleFullscreenChange = () => {
       if (!document.fullscreenElement) {
         closeFullscreen();
