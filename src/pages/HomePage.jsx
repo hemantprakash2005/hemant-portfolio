@@ -2,7 +2,7 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import mainPicture from '../assets/Homepage/homepage_image.jpg';
+import mainPicture from '../assets/HomePage/homepage_image.jpg';
 import resume from '../assets/Resume.pdf'; // 👈 Import your resume
 
 const HomePage = () => {
