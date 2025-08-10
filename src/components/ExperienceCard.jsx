@@ -17,9 +17,9 @@ const ExperienceCard = ({
     description,
     workImages,
     textAlign,
-    location, // Added location
-    type,     // Added type
-    skills,   // Added skills
+    location,
+    type,
+    skills,
   } = experience;
 
   // Calculate duration in months
@@ -54,23 +54,24 @@ const ExperienceCard = ({
           </a>
         </div>
 
-        {/* New feature: Location, Type, and Duration */}
-        <div className="flex flex-col md:flex-row md:justify-between text-gray-400 text-sm mb-3">
+        {/* Location and Type Section */}
+        <div className={`flex flex-col md:flex-row md:justify-between text-gray-400 text-sm mb-3 ${textAlignment}`}>
           <p>
             {location} • {type}
           </p>
         </div>
 
-        {/* Updated date format */}
-        <p className="text-sm text-gray-400 italic mb-3">
+        {/* Date and Duration Section */}
+        <p className={`text-sm text-gray-400 italic mb-3 ${textAlignment}`}>
           {start.toLocaleDateString('en-GB')} — {end.toLocaleDateString('en-GB')} • {durationMonths} months
         </p>
 
+        {/* Description Section */}
         <p className={`text-base text-gray-300 mb-4 ${textAlignment}`}>{description}</p>
 
-        {/* New feature: Skills Learned */}
+        {/* Skills Learned Section */}
         {skills && skills.length > 0 && (
-          <div className="mt-4">
+          <div className={`mt-4 ${textAlignment}`}>
             <h4 className="text-md font-semibold text-green-400 mb-2">Skills:</h4>
             <div className="flex flex-wrap gap-2">
               {skills.map((skill, i) => (
