@@ -3,60 +3,7 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ExperienceCard from '../components/ExperienceCard';
-
-const experiences = [
-  {
-    startDate: '2021-06-01',
-    endDate: '2021-08-15',
-    title: 'Frontend Developer Intern',
-    company: 'XYZ Corp',
-    companyUrl: 'https://xyzcorp.com',
-    companyLogo: '/images/xyz-logo.png',
-    description: 'Worked on React components and enhanced website performance by optimizing lazy loading, reducing bundle size.',
-    workImages: [
-      { src: '/images/xyz-work1.jpg', caption: 'Dashboard UI' },
-      { src: '/images/xyz-work2.jpg', caption: 'Login Screen Redesign' },
-      { src: '/images/xyz-work3.jpg', caption: 'Component Library' },
-    ],
-    location: 'Remote',
-    type: 'Internship',
-    skills: ['React', 'JavaScript', 'HTML', 'CSS', 'Performance Optimization'],
-    textAlign: 'right',
-  },
-  {
-    startDate: '2022-09-01',
-    endDate: '2023-06-01',
-    title: 'CSI CUJ Lead',
-    company: 'Computer Society of India, CUJ',
-    companyUrl: 'https://csi-india.org',
-    companyLogo: '/images/csi-logo.png',
-    description: 'Organized workshops, led student tech teams, and built platforms for student developer communities.',
-    workImages: [
-      { src: '/images/csi-event.jpg', caption: 'CSI Annual Event' },
-      { src: '/images/csi-meet.jpg', caption: 'Team Meet' },
-    ],
-    location: 'On-site',
-    type: 'Part-time',
-    skills: ['Team Leadership', 'Event Management', 'Web Development'],
-    textAlign: 'left',
-  },
-  {
-    startDate: '2023-12-01',
-    endDate: '2024-06-30',
-    title: 'Data Analyst Intern',
-    company: 'Central University of Jammu',
-    companyUrl: 'https://cujammu.ac.in',
-    companyLogo: '/images/university-logo.png',
-    description: 'Contributed to an AI research paper and managed large-scale dataset preprocessing and model evaluation.',
-    workImages: [
-      { src: '/images/research-ml.jpg', caption: 'AI Research Experimentation' },
-    ],
-    location: 'On-site',
-    type: 'Internship',
-    skills: ['Python', 'Pandas', 'Data Analysis', 'Machine Learning'],
-    textAlign: 'right',
-  },
-];
+import {experiences} from "../assets/portfolioData";
 
 experiences.sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
 

@@ -4,80 +4,8 @@ import { FaChevronDown } from 'react-icons/fa';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SkillCard from '../components/SkillCard';
+import { skillsData } from '../assets/portfolioData';
 
-// Skills data with categories
-const skillsData = [
-  {
-    name: 'Frontend Development',
-    percentage: 85,
-    icon: '/images/frontend-icon.png',
-    category: 'Frameworks',
-    uses: [
-      'Portfolio Website (Project)',
-      'Student Community Platform (Project)',
-      'Event Management Dashboard (Project)',
-      'Landing Pages (Project)',
-      'Admin Panel (Project)'
-    ]
-  },
-  {
-    name: 'Backend Development',
-    percentage: 75,
-    icon: '/images/backend-icon.png',
-    category: 'Frameworks',
-    uses: [
-      'REST API Development (Project)',
-      'User Authentication System (Project)',
-      'Event Booking Backend (Project)',
-      'Database Management (Experience)'
-    ]
-  },
-  {
-    name: 'Data Analysis',
-    percentage: 80,
-    icon: '/images/data-icon.png',
-    category: 'Other Skills',
-    uses: [
-      'AI Research Dataset Preprocessing (Experience)',
-      'Data Cleaning (Experience)',
-      'Model Evaluation (Project)',
-      'Visualization Dashboards (Project)'
-    ]
-  },
-  {
-    name: 'C++',
-    percentage: 90,
-    icon: '/images/programming-icon.png',
-    category: 'Programming Languages',
-    uses: [
-      'Problem Solving (Experience)',
-      'Competitive Coding (Experience)'
-    ]
-  },
-  {
-    name: 'Python',
-    percentage: 85,
-    icon: '/images/programming-icon.png',
-    category: 'Programming Languages',
-    uses: [
-      'Scripting (Experience)',
-      'Data Automation (Project)',
-      'Machine Learning (Project)'
-    ]
-  },
-  {
-    name: 'Tools & Platforms',
-    percentage: 70,
-    icon: '/images/tools-icon.png',
-    category: 'Tools',
-    uses: [
-      'GitHub Collaboration (Experience)',
-      'VS Code Development (Experience)',
-      'Postman API Testing (Experience)',
-      'MySQL Database Work (Experience)'
-    ]
-  }
-];
 
 const Skills = () => {
   const [openSections, setOpenSections] = useState({});

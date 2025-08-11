@@ -4,55 +4,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { projects } from '../assets/portfolioData';
 
-const projects = [
-  // ... your projects array remains the same
-  {
-    title: "AI Text Detector",
-    startDate: "2025-02-01",
-    endDate: "2025-03-10",
-    description: "Built a system to differentiate AI-generated and human-written text using transformer models.",
-    githubLink: "https://github.com/hemantprakash01/AI-Text-Detector",
-    images: ["/images/ai1.png", "/images/ai2.png", "/images/ai3.png"],
-    skills: ["React", "Python", "Transformers", "HuggingFace"]
-  },
-  {
-    title: "Portfolio Website",
-    startDate: "2025-07-01",
-    endDate: "2025-08-05",
-    description: "Developed a responsive personal portfolio using React, Vite, and Tailwind CSS.",
-    githubLink: "https://github.com/hemantprakash01/portfolio",
-    images: ["/images/portfolio1.png", "/images/portfolio2.png"],
-    skills: ["React", "Tailwind CSS", "Vite", "GitHub"]
-  },
-  {
-    title: "CSI Member Portal",
-    startDate: "2025-03-01",
-    endDate: "2025-03-28",
-    description: "Built a dashboard to visualize CSI student data using React and CSV parsing.",
-    githubLink: "https://github.com/hemantprakash01/csi-dashboard",
-    images: ["/images/csi1.png", "/images/csi2.png"],
-    skills: ["React", "JavaScript", "CSV", "Data Visualization"]
-  },
-  {
-    title: "Student Result Analyzer",
-    startDate: "2025-04-10",
-    endDate: "2025-04-30",
-    description: "Created a tool to analyze student results and display statistics.",
-    githubLink: "https://github.com/hemantprakash01/result-analyzer",
-    images: ["/images/result1.png", "/images/result2.png"],
-    skills: ["React", "Charts.js", "CSV"]
-  },
-  {
-    title: "Library Management System",
-    startDate: "2024-11-01",
-    endDate: "2024-12-01",
-    description: "Designed a simple library management system using Java and MySQL.",
-    githubLink: "https://github.com/hemantprakash01/library-system",
-    images: ["/images/library1.png", "/images/library2.png"],
-    skills: ["Java", "MySQL", "JDBC"]
-  },
-];
 
 const Projects = () => {
   const [startIndex, setStartIndex] = useState(0);
