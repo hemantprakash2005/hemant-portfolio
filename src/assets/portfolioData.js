@@ -2,11 +2,11 @@
 export const educationData = 
 [
   {
-    institute: "Central University of Jammu",
+    institute: "Central University of Jharkhand",
     logo: "/images/cuj_logo.png",
-    degree: "B.Tech in Computer Science Engineering",
-    duration: "2023 - 2027",
-    grades: "CGPA: 8.5 / 10",
+    degree: "Integrated B.Tech-M.Tech in Computer Science & Engineering",
+    duration: "2023 - 2028",
+    grades: "CGPA: 9.31 / 10 (till 4th semenster)",
     keyConcepts: ["Data Structures", "Algorithms", "DBMS", "Operating Systems"],
     skills: ["C++", "Java", "Python", "Git", "Problem Solving"],
     cocurricular: ["Hackathon Participation","Technical Quiz Winner","Workshop on Cloud Computing",],
@@ -14,7 +14,7 @@ export const educationData =
         "Team Leader - Hackathon",
         "Member - Coding Club",
       ],
-    link: "https://www.cujammu.ac.in/",
+    link: "https://www.cuj.ac.in/",
   },
     {
       institute: "XYZ Senior Secondary School",
