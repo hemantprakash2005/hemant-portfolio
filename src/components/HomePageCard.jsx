@@ -1,18 +1,46 @@
 // src/components/HomePageCard.jsx
 import React, { useState } from 'react';
-import { Briefcase, GraduationCap, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Briefcase, GraduationCap, Star, MapPin } from 'lucide-react';
 import mainPicture from '../assets/HomePage/homepage_image.jpg';
 import resume from '../assets/Resume.pdf';
-import { skillsData, experiences, educationData } from '../assets/portfolioData';
+import CurrEduLogo from "../assets/Education/Central_University_of_Jharkhand_logo.png";
+import CurrExpLogo from "../assets/Experience/csi_logo.png";
+
+// Local data for current experience
+const experiences = [
+  {
+    role: "Co-Technical Secretary",
+    company: "Computer Society of India, CUJ Student Branch",
+    logo: CurrExpLogo,
+    startDate: "Oct 2024",
+    endDate: "Present"
+  }
+];
+
+// Local data for current education
+const educationData = [
+  {
+    degree: "Integrated B.Tech-M.Tech in Computer Science & Engineering",
+    institution: "Central University of Jharkhand, Ranchi",
+    logo: CurrEduLogo,
+    startDate: "2023",
+    endDate: "2028"
+  }
+];
+
+// Address data
+const address = {
+  line1: "Central University of Jharkhand,",
+  line2: "Vill.- Cheri-Manatu, Kanke, Ranchi, Jharkhand, India,",
+  postalCode: "835222"
+};
 
 const HomePageCard = () => {
   const [isAnimated, setIsAnimated] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
-  const displayedSkillsData =
-    skillsData.length > 2
-      ? [...skillsData.slice(0, 2).map(s => s.name), '...']
-      : skillsData.map(s => s.name);
+  const displayedSkillsData = ["Java Programming"];
 
   const sortedExperiences = [...experiences].sort(
     (a, b) => new Date(b.startDate) - new Date(a.startDate)
@@ -27,21 +55,19 @@ const HomePageCard = () => {
   const triggerAnimation = () => {
     setIsHovered(true);
     setIsAnimated(true);
-    setTimeout(() => setIsAnimated(false), 500); // snap back after 0.5s
+    setTimeout(() => setIsAnimated(false), 500);
   };
 
   const stopGlow = () => {
     setIsHovered(false);
   };
 
-  return (
+return (
     <div className="w-full max-w-5xl relative">
-      {/* Glowing Border - only while hovered */}
       {isHovered && (
         <div className="absolute -inset-0.5 bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl blur opacity-30 transition duration-500"></div>
       )}
 
-      {/* Main Card */}
       <div
         onMouseEnter={triggerAnimation}
         onMouseLeave={stopGlow}
@@ -80,7 +106,7 @@ const HomePageCard = () => {
           </p>
 
           {/* Education */}
-          <div className="flex items-start space-x-3">
+          <Link to="/education" className="flex items-start space-x-3 hover:opacity-90 transition">
             <GraduationCap className="text-green-400 w-6 h-6 mt-1" />
             <div>
               <h2 className="text-lg font-semibold text-green-400">Current Education:</h2>
@@ -93,17 +119,22 @@ const HomePageCard = () => {
                       alt={currentEducation.institution}
                       className="w-6 h-6 mr-2 rounded-full border border-green-400/50"
                     />
-                    <span className="text-gray-300">{currentEducation.institution}</span>
+                    <div>
+                      <span className="text-gray-300">{currentEducation.institution}</span>
+                      <p className="text-sm text-gray-400">
+                        {currentEducation.startDate} – {currentEducation.endDate}
+                      </p>
+                    </div>
                   </div>
                 </>
               ) : (
                 <p className="text-gray-300">No education info available</p>
               )}
             </div>
-          </div>
+          </Link>
 
           {/* Current Position */}
-          <div className="flex items-start space-x-3">
+          <Link to="/experience" className="flex items-start space-x-3 hover:opacity-90 transition">
             <Briefcase className="text-green-400 w-6 h-6 mt-1" />
             <div>
               <h2 className="text-lg font-semibold text-green-400">Current Position:</h2>
@@ -116,14 +147,19 @@ const HomePageCard = () => {
                       alt={currentExperience.company}
                       className="w-6 h-6 mr-2 rounded-full border border-green-400/50"
                     />
-                    <span className="text-gray-300">{currentExperience.company}</span>
+                    <div>
+                      <span className="text-gray-300">{currentExperience.company}</span>
+                      <p className="text-sm text-gray-400">
+                        {currentExperience.startDate} – {currentExperience.endDate}
+                      </p>
+                    </div>
                   </div>
                 </>
               ) : (
                 <p className="text-gray-300">No current position listed</p>
               )}
             </div>
-          </div>
+          </Link>
 
           {/* Top Skills */}
           <div className="flex items-start space-x-3">
@@ -142,6 +178,18 @@ const HomePageCard = () => {
               </div>
             </div>
           </div>
+
+          {/* Address Section */}
+          <div className="flex items-start space-x-3">
+            <MapPin className="text-green-400 w-6 h-6 mt-1" />
+            <div>
+              <h2 className="text-lg font-semibold text-green-400">Address:</h2>
+              <p className="text-gray-300">{address.line1}</p>
+              <p className="text-gray-300">{address.line2}</p>
+              <p className="text-gray-300">{address.postalCode}</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>

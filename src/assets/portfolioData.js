@@ -3,7 +3,7 @@ export const educationData =
 [
   {
     institute: "Central University of Jharkhand",
-    logo: "/images/cuj_logo.png",
+    logo: '../assets/Education/Central_University_of_Jharkhand_logo.png',
     degree: "Integrated B.Tech-M.Tech in Computer Science & Engineering",
     duration: "2023 - 2028",
     grades: "CGPA: 9.31 / 10 (till 4th semenster)",
@@ -17,20 +17,18 @@ export const educationData =
     link: "https://www.cuj.ac.in/",
   },
     {
-      institute: "XYZ Senior Secondary School",
+      institute: "A.A.M. Childrens' Academy",
       logo: "/images/school_logo.png",
-      degree: "Senior Secondary (Science)",
+      degree: "Intermmediate of Science",
       duration: "2021 - 2023",
-      grades: "Percentage: 92%",
-      keyConcepts: ["Physics", "Chemistry", "Mathematics"],
-      skills: ["Analytical Thinking", "Time Management", "Research Skills"],
+      grades: "Percentage: 90.40%",
+      keyConcepts: ["Physics", "Chemistry", "Mathematics","Computer Science"],
+      skills: ["Python Programming","SQL"],
       cocurricular: [
-        "State-level Science Exhibition",
-        "Math Olympiad Winner",
+        "2nd Rank in school CSE 12th Examination",
       ],
       responsibilities: [
-        "School Prefect",
-        "Science Club Secretary",
+        "House Captain",
       ],
       link: "https://www.example-school.com",
     },
