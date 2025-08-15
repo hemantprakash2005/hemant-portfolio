@@ -32,7 +32,7 @@ const educationData = [
 // Address data
 const address = {
   line1: "Central University of Jharkhand,",
-  line2: "Vill.- Cheri-Manatu, Kanke, Ranchi, Jharkhand, India,",
+  line2: "Vill.- Cheri-Manatu, Kanke, Ranchi, Jharkhand, India",
   postalCode: "835222"
 };
 
@@ -102,7 +102,7 @@ return (
             I am a <span className="text-green-300 font-medium">3rd Year</span> student of{' '}
             <span className="text-green-300 font-medium">Computer Sc. & Engineering</span> at Central University of Jharkhand, Ranchi.
             <br className="hidden md:block" />
-            I enjoy building modern, responsive, and user-friendly interfaces.
+            I enjoy building modern, responsive, and user-friendly interfaces and also a ML enthusiast.
           </p>
 
           {/* Education */}
