@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import NavbarLogo from "../assets/NavbarLogo.jpg";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,7 +56,7 @@ const Navbar = () => {
         {/* Left: Logo */}
         <div className="flex items-center space-x-3">
           <img
-            src="/path-to-your-image.jpg"
+            src={NavbarLogo}
             alt="Hemant Prakash"
             className="w-10 h-10 rounded-full object-cover"
           />
