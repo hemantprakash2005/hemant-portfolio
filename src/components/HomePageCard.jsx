@@ -62,65 +62,70 @@ const HomePageCard = () => {
     setIsHovered(false);
   };
 
-return (
+  return (
     <div className="w-full max-w-5xl relative">
+      {/* Glow border effect */}
       {isHovered && (
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl blur opacity-30 transition duration-500"></div>
+        <div className="absolute -inset-0.5 bg-gradient-to-r from-green-400 via-green-500 to-green-600 rounded-2xl blur-lg opacity-20 transition duration-700"></div>
       )}
 
       <div
         onMouseEnter={triggerAnimation}
         onMouseLeave={stopGlow}
-        className={`relative bg-gray-900/80 backdrop-blur-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row
-          transform transition-all duration-500 ease-out
-          ${isAnimated ? 'rotate-[0.8deg] scale-[1.02] blur-[1px]' : 'rotate-0 scale-100 blur-0'}`}
+        className={`relative bg-gray-900/80 backdrop-blur-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row
+          transform transition-all duration-700 ease-out
+          ${isAnimated ? 'scale-[1.02] shadow-[0_0_25px_rgba(34,197,94,0.45)]' : 'scale-100 shadow-lg'}`}
       >
         {/* Left Section */}
-        <div className="w-full md:w-1/2 flex flex-col items-center justify-center bg-black/30 p-4 gap-4">
-          <div className="w-full h-full rounded-xl overflow-hidden shadow-lg">
+        <div className="w-full md:w-1/2 flex flex-col items-center justify-center bg-black/40 p-6 gap-5">
+          <div className="w-full h-full rounded-xl overflow-hidden shadow-lg border border-green-500/20">
             <img
               src={mainPicture}
               alt="Hemant"
-              className="w-full h-full object-cover transform transition duration-700"
+              className="w-full h-full object-cover transform transition duration-700 hover:scale-105"
             />
           </div>
           <a
             href={resume}
             download
-            className="mt-3 inline-block bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:from-green-500 hover:to-green-700 text-white font-semibold py-2 px-5 text-sm rounded-lg shadow-lg transition duration-300 border border-white/10 backdrop-blur-sm"
+            className="mt-3 inline-block bg-gradient-to-br from-green-400 via-green-500 to-green-600 
+                       hover:from-green-500 hover:to-green-700 text-white font-semibold 
+                       py-2.5 px-6 text-sm rounded-lg shadow-md transition duration-300 
+                       border border-white/10 backdrop-blur-sm"
           >
             📄 Download Resume
           </a>
         </div>
 
         {/* Right Section */}
-        <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-center space-y-6">
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+        <div className="w-full md:w-1/2 p-8 flex flex-col justify-center space-y-7">
+          {/* Intro */}
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-snug">
             Hi, I'm <span className="text-green-400">Hemant</span> 👋
           </h1>
           <p className="text-base md:text-lg text-gray-300 leading-relaxed tracking-wide">
-            I am a <span className="text-green-300 font-medium">3rd Year</span> student of{' '}
-            <span className="text-green-300 font-medium">Computer Sc. & Engineering</span> at Central University of Jharkhand, Ranchi.
+            I am a <span className="text-green-300 font-semibold">3rd Year</span> student of{' '}
+            <span className="text-green-300 font-semibold">Computer Sc. & Engineering</span> at Central University of Jharkhand, Ranchi.
             <br className="hidden md:block" />
-            I enjoy building modern, responsive, and user-friendly interfaces and also a ML enthusiast.
+            I enjoy building modern, responsive, and user-friendly interfaces and I’m also a ML enthusiast.
           </p>
 
           {/* Education */}
-          <Link to="/education" className="flex items-start space-x-3 hover:opacity-90 transition">
-            <GraduationCap className="text-green-400 w-6 h-6 mt-1" />
+          <Link to="/education" className="flex items-start space-x-4 group transition">
+            <GraduationCap className="text-green-400 w-7 h-7 mt-1 group-hover:scale-110 transition-transform" />
             <div>
               <h2 className="text-lg font-semibold text-green-400">Current Education:</h2>
               {currentEducation ? (
                 <>
                   <p className="text-gray-300">{currentEducation.degree}</p>
-                  <div className="flex items-center mt-1">
+                  <div className="flex items-center mt-2">
                     <img
                       src={currentEducation.logo}
                       alt={currentEducation.institution}
-                      className="w-6 h-6 mr-2 rounded-full border border-green-400/50"
+                      className="w-7 h-7 mr-2 rounded-full border border-green-400/50 shadow-sm"
                     />
                     <div>
-                      <span className="text-gray-300">{currentEducation.institution}</span>
+                      <span className="text-gray-200">{currentEducation.institution}</span>
                       <p className="text-sm text-gray-400">
                         {currentEducation.startDate} – {currentEducation.endDate}
                       </p>
@@ -134,21 +139,21 @@ return (
           </Link>
 
           {/* Current Position */}
-          <Link to="/experience" className="flex items-start space-x-3 hover:opacity-90 transition">
-            <Briefcase className="text-green-400 w-6 h-6 mt-1" />
+          <Link to="/experience" className="flex items-start space-x-4 group transition">
+            <Briefcase className="text-green-400 w-7 h-7 mt-1 group-hover:scale-110 transition-transform" />
             <div>
               <h2 className="text-lg font-semibold text-green-400">Current Position:</h2>
               {currentExperience ? (
                 <>
                   <p className="text-gray-300">{currentExperience.role}</p>
-                  <div className="flex items-center mt-1">
+                  <div className="flex items-center mt-2">
                     <img
                       src={currentExperience.logo}
                       alt={currentExperience.company}
-                      className="w-6 h-6 mr-2 rounded-full border border-green-400/50"
+                      className="w-7 h-7 mr-2 rounded-full border border-green-400/50 shadow-sm"
                     />
                     <div>
-                      <span className="text-gray-300">{currentExperience.company}</span>
+                      <span className="text-gray-200">{currentExperience.company}</span>
                       <p className="text-sm text-gray-400">
                         {currentExperience.startDate} – {currentExperience.endDate}
                       </p>
@@ -162,15 +167,15 @@ return (
           </Link>
 
           {/* Top Skills */}
-          <div className="flex items-start space-x-3">
-            <Star className="text-green-400 w-6 h-6 mt-1" />
+          <div className="flex items-start space-x-4">
+            <Star className="text-green-400 w-7 h-7 mt-1" />
             <div>
               <h2 className="text-lg font-semibold text-green-400">Top Skills:</h2>
-              <div className="flex flex-wrap gap-2 mt-1">
+              <div className="flex flex-wrap gap-2 mt-2">
                 {displayedSkillsData.map((skill, i) => (
                   <span
                     key={i}
-                    className="bg-green-700 text-white text-xs font-medium px-2.5 py-0.5 rounded-full"
+                    className="bg-green-700/30 text-green-300 border border-green-500/30 text-xs font-medium px-3 py-1 rounded-full shadow-sm"
                   >
                     {skill}
                   </span>
@@ -180,8 +185,8 @@ return (
           </div>
 
           {/* Address Section */}
-          <div className="flex items-start space-x-3">
-            <MapPin className="text-green-400 w-6 h-6 mt-1" />
+          <div className="flex items-start space-x-4">
+            <MapPin className="text-green-400 w-7 h-7 mt-1" />
             <div>
               <h2 className="text-lg font-semibold text-green-400">Address:</h2>
               <p className="text-gray-300">{address.line1}</p>

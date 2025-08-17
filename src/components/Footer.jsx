@@ -14,8 +14,7 @@ const Footer = () => {
           <Link to="/projects" className="hover:underline">Projects</Link>
           <Link to="/skills" className="hover:underline">Skills</Link>
           <Link to="/experience" className="hover:underline">Experience</Link>
-          <Link to="/licenses-certifications" className="hover:underline">Licenses & Certifications</Link>
-          <Link to="/languages" className="hover:underline">Languages</Link>
+          <Link to="/others" className="hover:underline">Others</Link>
         </div>
 
         {/* 📱 Social Media Icons */}

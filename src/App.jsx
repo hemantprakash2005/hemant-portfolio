@@ -7,8 +7,7 @@ import Education from './pages/Education';
 import Skills from './pages/Skills';
 import Projects from './pages/Projects';
 import Experience from './pages/Experience';
-import Languages from './pages/Languages';
-import LisCert from './pages/Liscene-Certification'
+import Others from './pages/Others';
 
 function App() {
   // Force full page reload on module updates in development
@@ -26,8 +25,7 @@ function App() {
         <Route path="/skills" element={<Skills />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/experience" element={<Experience />} />
-        <Route path="/languages" element={<Languages />} />
-        <Route path="/lis-cert" element={<LisCert />} />
+        <Route path="/others" element={<Others />} />
       </Routes>
     </Router>
   );

@@ -1,107 +1,129 @@
 // src/pages/Projects.jsx
-import React, { useState, useEffect } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import ProjectCard from '../components/ProjectCard';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { projects } from '../assets/portfolioData';
-
+import React, { useState } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import ProjectCard from "../components/ProjectCard";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { projects } from "../assets/portfolioData";
+import { motion } from "framer-motion";
+import Background from "../components/Background";
 
 const Projects = () => {
-  const [startIndex, setStartIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const cardWidth = 33.33; // Approx. width of each card plus gap
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const prevProjects = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setStartIndex((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
-  const nextProjects = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setStartIndex((prev) => (prev + 1) % projects.length);
-  };
-
-  const getCardPosition = (index) => {
-    const totalProjects = projects.length;
-    let position = index - startIndex;
-
-    if (position < -Math.floor(totalProjects / 2)) {
-      position += totalProjects;
-    } else if (position > Math.floor(totalProjects / 2)) {
-      position -= totalProjects;
+  const handlePrev = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex((prevIndex) => prevIndex - 1);
     }
-    return position;
   };
 
-  const getCardClass = (index) => {
-    const position = getCardPosition(index);
-    if (position === 0) {
-      return "scale-[1.25] lg:scale-[1.4] blur-0 z-20 w-[42%] lg:w-[36%]";
-    } else {
-      return "scale-[0.75] lg:scale-[0.85] blur-sm z-10 w-[26%] lg:w-[30%] opacity-60";
+  const handleNext = () => {
+    if (currentIndex < projects.length - 1) {
+      setCurrentIndex((prevIndex) => prevIndex + 1);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col">
+    <div className="bg-gray-950 text-white min-h-screen flex flex-col">
+      <Background/>
       <Navbar />
-      <div className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="relative w-full bg-gray-900 rounded-3xl shadow-2xl px-6 py-10 mx-4 sm:mx-6 overflow-hidden">
-          <h1 className="text-4xl font-bold text-center mb-10 text-green-400">My Projects</h1><br/><br/><br/><br/>
 
-          {/* New mobile-first layout for screens smaller than 'lg' */}
-          <div className="flex flex-col space-y-8 lg:hidden">
-            {projects.map((project) => (
-              <div key={project.title} className="w-full">
-                <ProjectCard {...project} />
-              </div>
-            ))}
-          </div>
-
-          {/* Original carousel layout for 'lg' screens and above */}
-          <div className="hidden lg:block">
-            <button
-              onClick={prevProjects}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-30 bg-gray-800 bg-opacity-70 hover:bg-opacity-100 rounded-full p-2 transition-all duration-300"
-            >
-              <ChevronLeft size={30} />
-            </button>
-
-            <div className="relative flex items-center justify-center min-h-[450px]">
-              <div
-                className="flex w-full h-full absolute transition-transform duration-700 ease-[cubic-bezier(0.77, 0, 0.175, 1)]"
-                style={{
-                  transform: `translateX(calc(-${startIndex * cardWidth}% + ${50 - cardWidth / 2}%))`
-                }}
-                onTransitionEnd={() => setIsAnimating(false)}
-              >
-                {projects.map((project, index) => (
-                  <div
-                    key={project.title}
-                    className={`flex-none transition-all duration-700 ease-[cubic-bezier(0.77, 0, 0.175, 1)] ${getCardClass(index)} mx-2 cursor-pointer`}
-                    onClick={() => {
-                      if (getCardPosition(index) === -1) prevProjects();
-                      if (getCardPosition(index) === 1) nextProjects();
-                    }}
-                  >
-                    <ProjectCard {...project} />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <button
-              onClick={nextProjects}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-30 bg-gray-800 bg-opacity-70 hover:bg-opacity-100 rounded-full p-2 transition-all duration-300"
-            >
-              <ChevronRight size={30} />
-            </button>
-          </div>
+      {/* Header */}
+      <header className="relative text-center py-16 bg-gradient-to-r from-green-900/40 via-gray-900 to-green-900/40 shadow-lg overflow-hidden">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl font-extrabold tracking-wide text-green-400 drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]"
+        >
+          Projects
+        </motion.h1>
+        <p className="mt-3 text-gray-300 text-lg max-w-2xl mx-auto">
+          A showcase of my work, creativity, and problem-solving skills
+        </p>
+        {/* Decorative Divider */}
+        <div className="mt-6 flex items-center justify-center gap-2">
+          <span className="w-16 h-1 bg-green-500 rounded-full"></span>
+          <span className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></span>
+          <span className="w-16 h-1 bg-green-500 rounded-full"></span>
         </div>
-      </div>
+      </header>
+
+      {/* Main Slider */}
+      <main className="flex-1 flex items-center justify-center px-4 relative bg-gradient-to-b from-gray-900 to-gray-950">
+        <div className="relative w-full max-w-7xl h-[650px] flex items-center justify-center">
+          {/* Left Arrow */}
+          <button
+            onClick={handlePrev}
+            disabled={currentIndex === 0}
+            className={`absolute left-0 z-20 p-3 rounded-full shadow-lg transition transform hover:scale-110 ${
+              currentIndex === 0
+                ? "bg-gray-800/40 text-gray-600 cursor-not-allowed"
+                : "bg-gray-800 hover:bg-gray-700 text-green-400 shadow-green-500/20"
+            }`}
+          >
+            <ChevronLeft size={28} />
+          </button>
+
+          {/* Project Cards */}
+          <div className="relative flex w-full h-full items-center justify-center overflow-hidden">
+            {projects.map((project, idx) => {
+              const distance = idx - currentIndex;
+
+              // Base styles
+              let scale = 0.8;
+              let blur = "blur(3px)";
+              let zIndex = 5;
+              let opacity = 0.6;
+              let xOffset = distance * 320;
+
+              // Focused center card
+              if (distance === 0) {
+                scale = 1.05;
+                blur = "blur(0px)";
+                zIndex = 10;
+                opacity = 1;
+                xOffset = 0;
+              }
+
+              return (
+                <motion.div
+                  key={project.title}
+                  animate={{
+                    scale,
+                    filter: blur,
+                    opacity,
+                    zIndex,
+                    x: xOffset,
+                  }}
+                  transition={{ type: "spring", stiffness: 120, damping: 18 }}
+                  className={`absolute ${
+                    distance === 0
+                      ? "shadow-2xl shadow-green-500/20 rounded-2xl"
+                      : ""
+                  }`}
+                >
+                  <ProjectCard {...project} />
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Right Arrow */}
+          <button
+            onClick={handleNext}
+            disabled={currentIndex === projects.length - 1}
+            className={`absolute right-0 z-20 p-3 rounded-full shadow-lg transition transform hover:scale-110 ${
+              currentIndex === projects.length - 1
+                ? "bg-gray-800/40 text-gray-600 cursor-not-allowed"
+                : "bg-gray-800 hover:bg-gray-700 text-green-400 shadow-green-500/20"
+            }`}
+          >
+            <ChevronRight size={28} />
+          </button>
+        </div>
+      </main>
+
       <Footer />
     </div>
   );
