@@ -47,7 +47,7 @@ export const educationData =
     responsibilities: [
       "House Captain",
     ],
-    link: "https://www.example-school.com",
+    link: "",
   },
   {
     institute: "Don Bosco School, Katihar",
@@ -146,123 +146,177 @@ export const experiences = [
 //Projects data
 export const projects = [
   {
-    title: "AI Text Detector",
-    startDate: "2025-02-01",
-    endDate: "2025-03-10",
-    description: "Built a system to differentiate AI-generated and human-written text using transformer models.",
-    githubLink: "https://github.com/hemantprakash01/AI-Text-Detector",
-    images: ["/images/ai1.png", "/images/ai2.png", "/images/ai3.png"],
-    skills: ["React", "Python", "Transformers", "HuggingFace"]
+    title: "Grand Central Resturant",
+    startDate: "2024-07-25",
+    endDate: "2024-07-31",
+    description: "This is a CLI-based project. It is project is about the food ordering and billing system of a resturant. This project allows the customer to first select the section to order and then select the dish from that section. After selecting the dishes, the customer gets a bill including the details of customer, the total amount, the GST incured and the net amount to be paid.",
+    githubLink: "https://github.com/hemantprakash2005/Food_Ordering_and_Billing_System_2.0.git",
+    images: ["", "/images/ai2.png", "/images/ai3.png"],
+    skills: ["Java", "Git & GitHub",]
   },
   {
-    title: "Portfolio Website",
-    startDate: "2025-07-01",
-    endDate: "2025-08-05",
-    description: "Developed a responsive personal portfolio using React, Vite, and Tailwind CSS.",
+    title: "Crypto Trading System",
+    startDate: "2024-09-02",
+    endDate: "2024-09-30",
+    description: "This is a CLI-based project. In this project there is a CSV file which has been used as a transaction history of exchange from one crypto-currency to the other. This project allows the user to choose among the different options to make a bid, ask or go to other time frame.",
     githubLink: "https://github.com/hemantprakash01/portfolio",
     images: ["/images/portfolio1.png", "/images/portfolio2.png"],
-    skills: ["React", "Tailwind CSS", "Vite", "GitHub"]
+    skills: ["C++", "OOPs", "Git & GitHub", "File Handling"]
   },
-  {
-    title: "CSI Member Portal",
-    startDate: "2025-03-01",
-    endDate: "2025-03-28",
-    description: "Built a dashboard to visualize CSI student data using React and CSV parsing.",
-    githubLink: "https://github.com/hemantprakash01/csi-dashboard",
-    images: ["/images/csi1.png", "/images/csi2.png"],
-    skills: ["React", "JavaScript", "CSV", "Data Visualization"]
-  },
-  {
-    title: "Student Result Analyzer",
-    startDate: "2025-04-10",
-    endDate: "2025-04-30",
-    description: "Created a tool to analyze student results and display statistics.",
-    githubLink: "https://github.com/hemantprakash01/result-analyzer",
-    images: ["/images/result1.png", "/images/result2.png"],
-    skills: ["React", "Charts.js", "CSV"]
-  },
-  {
-    title: "Library Management System",
-    startDate: "2024-11-01",
-    endDate: "2024-12-01",
-    description: "Designed a simple library management system using Java and MySQL.",
-    githubLink: "https://github.com/hemantprakash01/library-system",
-    images: ["/images/library1.png", "/images/library2.png"],
-    skills: ["Java", "MySQL", "JDBC"]
-  },
+  
 ];
 
 
 //skills data
 export const skillsData = [
+  // Programming Languages
   {
-    name: 'Frontend Development',
+    name: "Java",
+    category: "Programming Language",
     percentage: 85,
-    icon: '/images/frontend-icon.png',
-    category: 'Frameworks',
+    description: "",
     uses: [
-      'Portfolio Website (Project)',
-      'Student Community Platform (Project)',
-      'Event Management Dashboard (Project)',
-      'Landing Pages (Project)',
-      'Admin Panel (Project)'
-    ]
+      { text: "Central University of Jharkhand", category: "Education" },
+      {text: "Grand Central Resturant",category:"Project"},
+      { text: "AAM Childrens Academy", category: "Education" },
+      {text: "Don Bosco School", category: "Education"},
+    ],
   },
   {
-    name: 'Backend Development',
+    name: "C/C++",
+    category: "Programming Language",
+    percentage: 85,
+    description: "",
+    uses: [
+      { text: "Central university of Jharkhand", category: "Education" },
+    ],
+  },
+  {
+    name: "Python",
+    category: "Programming Language",
     percentage: 75,
-    icon: '/images/backend-icon.png',
-    category: 'Frameworks',
     uses: [
-      'REST API Development (Project)',
-      'User Authentication System (Project)',
-      'Event Booking Backend (Project)',
-      'Database Management (Experience)'
-    ]
+      { text: "Central University of Jharkhand", category: "Education" },
+      { text: "AAM Childrens Academy", category: "Education" },
+    ],
   },
   {
-    name: 'Data Analysis',
-    percentage: 80,
-    icon: '/images/data-icon.png',
-    category: 'Other Skills',
+    name: "SQL",
+    category: "Programming Language",
+    percentage: 75,
     uses: [
-      'AI Research Dataset Preprocessing (Experience)',
-      'Data Cleaning (Experience)',
-      'Model Evaluation (Project)',
-      'Visualization Dashboards (Project)'
-    ]
+      { text: "Central University of Jharkhand", category: "Education" },
+      { text: "AAM Childrens Academy", category: "Education" },
+      { text: "Don Bosco School", category: "Education" },
+    ],
+  },
+  // Concepts
+  {
+    name: "Data Structures & Algorithms",
+    category: "Concept",
+    percentage: 75,
+    uses: [
+      { text: "Central University of Jharkhand", category: "Education" },      
+    ],
   },
   {
-    name: 'C++',
-    percentage: 90,
-    icon: '/images/programming-icon.png',
-    category: 'Programming Languages',
+    name: "Object Oriented Programming (OOP)",
+    category: "Concept",
+    percentage: 75,
     uses: [
-      'Problem Solving (Experience)',
-      'Competitive Coding (Experience)'
-    ]
+      { text: "Central University of Jharkhand", category: "Education" },
+      { text: "OOP Specialization", category: "Certificate" },
+      
+    ],
+  },
+  // Library
+  {
+    name: "NumPy",
+    category: "Library",
+    percentage: 75,
+    uses: [
+      { text: "Summer Research Intern, NITP", category: "Experinece" },
+    ],
   },
   {
-    name: 'Python',
-    percentage: 85,
-    icon: '/images/programming-icon.png',
-    category: 'Programming Languages',
+    name: "Matplotlib",
+    category: "Library",
+    percentage: 75,
     uses: [
-      'Scripting (Experience)',
-      'Data Automation (Project)',
-      'Machine Learning (Project)'
-    ]
+      { text: "Summer Research Intern, NITP", category: "Experinece" },
+    ],
   },
   {
-    name: 'Tools & Platforms',
-    percentage: 70,
-    icon: '/images/tools-icon.png',
-    category: 'Tools',
+    name: "Pandas",
+    category: "Library",
+    percentage: 75,
     uses: [
-      'GitHub Collaboration (Experience)',
-      'VS Code Development (Experience)',
-      'Postman API Testing (Experience)',
-      'MySQL Database Work (Experience)'
-    ]
-  }
+      { text: "Summer Research Intern, NITP", category: "Experinece" },
+    ],
+  },
+  // Frameworks
+  // Tools
+  {
+    name: "PowewrBI",
+    category: "Tools",
+    uses: [
+      { text: "Data Analyst Intern", category: "Experience" },
+    ],
+  },
+  {
+    name: "Microsoft Excel",
+    category: "Tools",
+    uses: [
+      { text: "Data Analyst Intern", category: "Experience" },
+    ],
+  },
+  {
+    name: "Git & GitHub",
+    category: "Tools",
+    uses: [
+      { text: "Central University of Jharkhand", category: "Education" },
+    ],
+  },
+  // Soft Skills
+  {
+    name: "Leadership",
+    category: "Soft Skills",
+    uses: [
+      { text: "Central University of Jharkhand", category: "Education" },
+      { text: "AAM Childrens Academy", category: "Education" },
+      { text: "Don Bosco School", category: "Education" },
+    ],
+  },
+  
+  // Other Skills
+  {
+    name: "Data Collection",
+    category: "Other Skills",
+    uses: [
+      { text: "Summer Research Intern, NITP", category: "Experinece" },
+      { text: "Data Analyst Intern", category: "Experience" },
+    ],
+  },
+  {
+    name: "Data Cleaning",
+    category: "Other Skills",
+    uses: [
+      { text: "Summer Research Intern, NITP", category: "Experinece" },
+      { text: "Data Analyst Intern", category: "Experience" },
+    ],
+  },
+  {
+    name: "Data Analytics",
+    category: "Other Skills",
+    uses: [
+      { text: "Data Analytics Workshop", category: "Certificate" },
+    ],
+  },
+  {
+    name: "Dialouge Writing",
+    category: "Other Skills",
+    uses: [
+      { text: "Central Univeristy of Jharkhand", category: "Education" },
+    ],
+  },
 ];

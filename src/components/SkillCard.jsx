@@ -1,158 +1,82 @@
-// src/components/SkillCard.jsx
-import React, { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { Link } from "react-router-dom"; // for internal routing
 
 const SkillCard = ({ skill }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const cardRef = useRef(null);
-
-  // Helper to split uses into categories
-  const getUsesByCategory = (category) =>
-    skill.uses
-      .filter((u) => u.toLowerCase().includes(`(${category.toLowerCase()})`))
-      .map((use) =>
-        use.replace(new RegExp(`\\(${category}\\)`, "i"), "").trim()
-      );
+  // condition to check if uses > 8
+  const shouldScroll = skill.uses && skill.uses.length > 8;
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      ref={cardRef}
-    >
-      {/* Main Skill Card */}
-      <div className="bg-gradient-to-br from-gray-800 via-gray-850 to-gray-900 rounded-2xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl p-6 flex flex-col items-center w-full aspect-square border border-gray-700/40">
-        
-        {/* Circular Progress */}
-        <div className="relative w-28 h-28 mb-5">
-          <svg className="w-28 h-28 transform -rotate-90">
-            <circle
-              cx="56"
-              cy="56"
-              r="46"
-              stroke="rgba(255,255,255,0.15)"
-              strokeWidth="8"
-              fill="transparent"
-            />
-            <circle
-              cx="56"
-              cy="56"
-              r="46"
-              stroke="url(#grad)"
-              strokeWidth="8"
-              fill="transparent"
-              strokeDasharray={2 * Math.PI * 46}
-              strokeDashoffset={
-                2 * Math.PI * 46 * (1 - skill.percentage / 100)
-              }
-              strokeLinecap="round"
-              className="transition-all duration-700 ease-in-out"
-            />
-            <defs>
-              <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#22c55e" />
-                <stop offset="100%" stopColor="#16a34a" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <span className="absolute inset-0 flex items-center justify-center font-extrabold text-xl text-green-400 drop-shadow-md">
-            {skill.percentage}%
-          </span>
+    <div className="bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-700 hover:shadow-green-500/30 transition-transform transform hover:-translate-y-1 hover:scale-[1.02] duration-300 min-h-[300px] flex flex-col w-full max-w-[400px]">
+      
+      {/* Header */}
+      <div className="mb-4">
+  <div className="flex items-center justify-between">
+    <h3 className="text-lg font-bold text-green-400">{skill.name}</h3>
+    <span className="text-xs px-3 py-1 bg-green-500/10 text-green-300 border border-green-500/30 rounded-full">
+      {skill.category}
+    </span>
+  </div>
+  <div className="border-t-2 border-green-500/30 mt-2"></div>
+</div>
+
+      {/* Progress Bar */}
+      {skill.percentage !== undefined && (
+        <div className="mb-5">
+          <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+            <div
+              className="bg-gradient-to-r from-green-400 to-green-600 h-2 rounded-full transition-all duration-700 ease-in-out"
+              style={{ width: `${skill.percentage}%` }}
+            ></div>
+          </div>
+          <p className="text-xs text-gray-400 mt-1">
+            Proficiency: <span className="text-green-400">{skill.percentage}%</span>
+          </p>
         </div>
+      )}
 
-        {/* Skill Name */}
-        <h3 className="text-xl font-extrabold mb-3 text-center text-white tracking-wide">
-          {skill.name}
-        </h3>
+      {/* Description */}
+      {skill.description && (
+        <p className="text-gray-300 text-sm mb-4 leading-relaxed">
+          {skill.description}
+        </p>
+      )}
 
-        {/* First two uses only */}
-        <ul className="text-gray-300 text-sm text-center space-y-1">
-          {skill.uses.slice(0, 2).map((use, index) => (
-            <li key={index} className="px-2 py-1 rounded-lg bg-gray-700/40">
-              {use}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Floating Expanded Card */}
-      <AnimatePresence>
-        {isHovered && (
-          <motion.div
-            initial={{ opacity: 0, y: -15, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.95 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="absolute top-0 left-0 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl shadow-2xl z-50 p-6 border border-gray-700/40"
-            style={{
-              width: cardRef.current?.offsetWidth || "100%",
-            }}
-          >
-            {/* Skill Name */}
-            <h3 className="text-2xl font-extrabold text-center mb-5 text-green-400">
-              {skill.name}
-            </h3>
-
-            {/* Horizontal Progress Bar */}
-            <div className="w-full bg-gray-700/60 rounded-full h-6 mb-6 overflow-hidden shadow-inner">
-              <div
-                className="bg-gradient-to-r from-green-400 to-green-600 h-6 flex items-center justify-center text-sm font-bold text-black"
-                style={{ width: `${skill.percentage}%` }}
+      {/* Use Cases */}
+      {skill.uses && skill.uses.length > 0 && (
+        <div
+          className={`flex-1 custom-scroll rounded-md bg-gray-800/30 backdrop-blur-md p-3 border border-gray-700/50 ${
+            shouldScroll ? "overflow-y-auto scroll-smooth" : ""
+          } w-full -mx-3`}
+          style={shouldScroll ? { maxHeight: "200px" } : {}}
+        >
+          <ul className="list-disc list-inside text-gray-300 text-sm space-y-2">
+            {skill.uses.map((use, index) => (
+              <li
+                key={index}
+                className="flex flex-wrap items-center gap-2 hover:bg-gray-800/50 p-1 rounded-md transition"
               >
-                {skill.percentage}%
-              </div>
-            </div>
+                {/* Support linking inside site */}
+                {use.link ? (
+                  <Link
+                    to={use.link}
+                    className="text-green-400 hover:underline hover:text-green-300 transition"
+                  >
+                    {use.text}
+                  </Link>
+                ) : (
+                  <span>{use.text}</span>
+                )}
 
-            {/* Use Cases */}
-            <h4 className="text-lg font-semibold text-center mb-4 text-white">
-              Use Cases
-            </h4>
-
-            <div className="space-y-5">
-              {/* Experience */}
-              {getUsesByCategory("experience").length > 0 && (
-                <div>
-                  <h5 className="text-green-400 font-semibold mb-1">
-                    Experience
-                  </h5>
-                  <ul className="list-disc list-inside text-gray-300 space-y-1">
-                    {getUsesByCategory("experience").map((use, idx) => (
-                      <li key={idx}>{use}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Projects */}
-              {getUsesByCategory("project").length > 0 && (
-                <div>
-                  <h5 className="text-green-400 font-semibold mb-1">Projects</h5>
-                  <ul className="list-disc list-inside text-gray-300 space-y-1">
-                    {getUsesByCategory("project").map((use, idx) => (
-                      <li key={idx}>{use}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Certificates */}
-              {getUsesByCategory("certificate").length > 0 && (
-                <div>
-                  <h5 className="text-green-400 font-semibold mb-1">
-                    Certificates
-                  </h5>
-                  <ul className="list-disc list-inside text-gray-300 space-y-1">
-                    {getUsesByCategory("certificate").map((use, idx) => (
-                      <li key={idx}>{use}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {use.category && (
+                  <span className="bg-green-500/10 text-green-300 border border-green-500/30 text-xs px-2 py-0.5 rounded-full">
+                    {use.category}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };
