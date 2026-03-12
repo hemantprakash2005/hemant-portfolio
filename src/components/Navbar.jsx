@@ -10,6 +10,7 @@ const Navbar = () => {
   const location = useLocation();
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
+  const handleLinkClick = () => setIsOpen(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,12 +42,16 @@ const Navbar = () => {
     };
   }, []);
 
-  if (isFooterVisible) return null;
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  if (isFooterVisible && !isOpen) return null;
 
   return (
     <header
       className="fixed top-0 w-full z-50 backdrop-blur-md bg-gray-900/80 shadow-md transition-opacity duration-700 ease-in-out"
-      style={{ opacity }}
+      style={{ opacity: isOpen ? 1 : opacity }}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
         {/* Left: Logo */}
@@ -91,15 +96,15 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-gray-800/90 backdrop-blur-md rounded-b-xl shadow-lg px-4 py-4 space-y-2 transition-all duration-300">
+        <div className="md:hidden bg-gray-800/95 backdrop-blur-md rounded-b-xl shadow-lg px-4 py-4 space-y-2 transition-all duration-300 max-h-[calc(100vh-72px)] overflow-y-auto">
           {location.pathname !== "/" && (
-            <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/">Home</Link>
+            <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/" onClick={handleLinkClick}>Home</Link>
           )}
-          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/experience">Experience</Link>
-          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/projects">Projects</Link>
-          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/skills">Skills</Link>
-          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/education">Education</Link>
-          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/others">Others</Link>
+          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/experience" onClick={handleLinkClick}>Experience</Link>
+          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/projects" onClick={handleLinkClick}>Projects</Link>
+          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/skills" onClick={handleLinkClick}>Skills</Link>
+          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/education" onClick={handleLinkClick}>Education</Link>
+          <Link className="block px-3 py-2 rounded hover:bg-green-500/20 hover:text-green-300 transition" to="/others" onClick={handleLinkClick}>Others</Link>
         </div>
       )}
     </header>
