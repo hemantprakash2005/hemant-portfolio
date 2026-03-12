@@ -32,12 +32,12 @@ const Projects = () => {
   };
 
   return (
-    <div className="bg-gray-950 text-white min-h-screen flex flex-col">
+    <div className="bg-gray-950 text-white min-h-screen flex flex-col relative overflow-hidden">
       <Background />
       <Navbar />
 
       {/* Header */}
-      <header className="relative text-center pt-24 sm:pt-28 pb-10 sm:pb-16 px-4 bg-gradient-to-r from-green-900/40 via-gray-900 to-green-900/40 shadow-lg overflow-hidden">
+      <header className="relative z-10 text-center pt-24 sm:pt-28 pb-10 sm:pb-16 px-4 bg-gradient-to-r from-green-900/40 via-gray-900 to-green-900/40 shadow-lg overflow-hidden">
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,8 +58,8 @@ const Projects = () => {
       </header>
 
       {/* Main Slider */}
-      <main className="flex-1 flex items-center justify-center px-3 sm:px-4 py-6 sm:py-10 relative bg-gradient-to-b from-gray-900 to-gray-950">
-        <div className="relative w-full max-w-7xl min-h-[560px] sm:h-[650px] flex items-center justify-center">
+      <main className="flex-1 z-10 flex items-center justify-center px-3 sm:px-4 md:px-6 py-6 sm:py-10 relative bg-gradient-to-b from-gray-900 to-gray-950">
+        <div className="relative w-full max-w-7xl min-h-[520px] sm:min-h-[560px] md:h-[650px] flex items-center justify-center">
           {isMobile ? (
             <div className="w-full max-w-md mx-auto flex flex-col items-center gap-5">
               <motion.div
@@ -76,7 +76,7 @@ const Projects = () => {
                 <button
                   onClick={handlePrev}
                   disabled={currentIndex === 0}
-                  className={`z-20 p-2.5 rounded-full shadow-lg transition transform active:scale-95 ${
+                  className={`z-20 p-2.5 rounded-full shadow-lg transition transform active:scale-95 backdrop-blur-sm ${
                     currentIndex === 0
                       ? "bg-gray-800/40 text-gray-600 cursor-not-allowed"
                       : "bg-gray-800 hover:bg-gray-700 text-green-400 shadow-green-500/20"
@@ -90,7 +90,7 @@ const Projects = () => {
                 <button
                   onClick={handleNext}
                   disabled={currentIndex === projects.length - 1}
-                  className={`z-20 p-2.5 rounded-full shadow-lg transition transform active:scale-95 ${
+                  className={`z-20 p-2.5 rounded-full shadow-lg transition transform active:scale-95 backdrop-blur-sm ${
                     currentIndex === projects.length - 1
                       ? "bg-gray-800/40 text-gray-600 cursor-not-allowed"
                       : "bg-gray-800 hover:bg-gray-700 text-green-400 shadow-green-500/20"
@@ -106,7 +106,7 @@ const Projects = () => {
               <button
                 onClick={handlePrev}
                 disabled={currentIndex === 0}
-                className={`absolute left-0 z-20 p-3 rounded-full shadow-lg transition transform hover:scale-110 ${
+                className={`absolute left-0 z-20 p-3 rounded-full shadow-lg transition transform hover:scale-110 backdrop-blur-sm ${
                   currentIndex === 0
                     ? "bg-gray-800/40 text-gray-600 cursor-not-allowed"
                     : "bg-gray-800 hover:bg-gray-700 text-green-400 shadow-green-500/20"
@@ -167,7 +167,7 @@ const Projects = () => {
               <button
                 onClick={handleNext}
                 disabled={currentIndex === projects.length - 1}
-                className={`absolute right-0 z-20 p-3 rounded-full shadow-lg transition transform hover:scale-110 ${
+                className={`absolute right-0 z-20 p-3 rounded-full shadow-lg transition transform hover:scale-110 backdrop-blur-sm ${
                   currentIndex === projects.length - 1
                     ? "bg-gray-800/40 text-gray-600 cursor-not-allowed"
                     : "bg-gray-800 hover:bg-gray-700 text-green-400 shadow-green-500/20"
