@@ -1,6 +1,6 @@
 // src/components/ExperienceCard.jsx
-import React from 'react';
-import ImageSlider from './ImageSlider';
+import React from "react";
+import ImageSlider from "./ImageSlider";
 
 const ExperienceCard = ({ experience }) => {
   const {
@@ -70,56 +70,71 @@ const ExperienceCard = ({ experience }) => {
           year: "numeric",
         });
 
+  const displayStartDate = start.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+
+  const hasCompanyLink = Boolean(companyUrl && companyUrl.trim());
+
   return (
     <div className="relative w-full">
       <div
         className="
           bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 
-          rounded-2xl p-8 shadow-xl border border-green-500/20 
-          transform hover:scale-[1.02] hover:shadow-green-500/40 
+          rounded-2xl p-4 sm:p-5 md:p-6 lg:p-7 shadow-xl border border-green-500/20 
+          transform md:hover:scale-[1.015] hover:shadow-green-500/40 
           transition-all duration-500 ease-in-out
-          w-[90%] max-w-3xl mx-auto
+          w-full max-w-[50rem] lg:max-w-[52rem] mx-auto md:mx-0
         "
       >
         {/* Title */}
-        <h3 className="text-2xl md:text-3xl font-bold text-green-400 text-center mb-4 tracking-wide">
+        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-green-400 text-center mb-4 tracking-wide break-words">
           {title}
         </h3>
 
         {/* Company Info */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-4">
+        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 mb-4 text-center sm:text-left">
           <img
             src={companyLogo}
             alt={company}
-            className="w-12 h-12 object-contain rounded-full border-2 border-green-400/40 shadow-md"
+            className="w-11 h-11 sm:w-12 sm:h-12 object-contain rounded-full border-2 border-green-400/40 shadow-md"
           />
-          <a
-            href={companyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-200 font-semibold text-lg hover:text-green-400 transition-colors"
-          >
-            {company}
-          </a>
-          <span className="text-gray-400 text-sm italic">
+          {hasCompanyLink ? (
+            <a
+              href={companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-200 font-semibold text-base sm:text-lg hover:text-green-400 transition-colors break-words"
+            >
+              {company}
+            </a>
+          ) : (
+            <span className="text-gray-200 font-semibold text-base sm:text-lg break-words">
+              {company}
+            </span>
+          )}
+          <span className="text-gray-400 text-xs sm:text-sm italic">
             • {location} • {type}
           </span>
         </div>
 
         {/* Date & Duration */}
-        <p className="text-sm text-gray-400 italic mb-4 text-center">
-          {start.toLocaleDateString("en-GB")} — {displayEndDate} • {durationText}
+        <p className="text-xs sm:text-sm text-gray-400 italic mb-4 text-center">
+          {displayEndDate} — {displayStartDate} • {durationText}
         </p>
 
         {/* Description */}
-        <p className={`text-base text-gray-300 mb-6 leading-relaxed ${textAlign}`}>
+        <div
+          className={`text-sm sm:text-base text-gray-300 mb-5 sm:mb-6 leading-relaxed break-words ${textAlign}`}
+        >
           {description}
-        </p>
+        </div>
 
         {/* Skills */}
         {skills && skills.length > 0 && (
           <div className={`mt-4 ${textAlign}`}>
-            <h4 className="text-md font-semibold text-green-400 mb-3">
+            <h4 className="text-sm sm:text-base font-semibold text-green-400 mb-3">
               Skills:
             </h4>
             <div
@@ -134,7 +149,7 @@ const ExperienceCard = ({ experience }) => {
               {skills.map((skill, i) => (
                 <span
                   key={i}
-                  className="bg-green-600/30 border border-green-500/30 text-green-300 text-xs font-medium px-3 py-1 rounded-full shadow-md hover:bg-green-600/50 transition-all"
+                  className="bg-green-600/30 border border-green-500/30 text-green-300 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-1 rounded-full shadow-md hover:bg-green-600/50 transition-all"
                 >
                   {skill}
                 </span>
@@ -144,7 +159,7 @@ const ExperienceCard = ({ experience }) => {
         )}
 
         {/* Image Slider */}
-        {workImages.length > 0 && (
+        {workImages && workImages.length > 0 && (
           <div className="mt-6 rounded-xl overflow-hidden border border-white/10 shadow-md">
             <ImageSlider images={workImages.map((img) => img.src)} />
           </div>
