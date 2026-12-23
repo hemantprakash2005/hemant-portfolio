@@ -344,6 +344,33 @@
   animation-play-state: paused;
 }
 
+/* ── Hero ribbon ─────────────────────────────────────────── */
+@keyframes ribbon-wave {
+  0%,
+  100% {
+    transform: rotate(-3deg) skewX(-2.5deg);
+  }
+  50% {
+    transform: rotate(3deg) skewX(2.5deg);
+  }
+}
+
+.ribbon-tail {
+  /* Swallowtail cut at the bottom end, like a real ribbon. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+
+.ribbon-wave {
+  animation: ribbon-wave 3.4s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.ribbon-trigger:hover .ribbon-wave,
+.ribbon-trigger:focus-visible .ribbon-wave {
+  animation-play-state: paused;
+}
+
 /* ── Small looping animations ────────────────────────────── */
 @keyframes spin-slow {
   to {
