@@ -1,42 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f0e8" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="author" content="Your Name" />
+    <meta name="author" content="Hemant Prakash" />
     <meta name="robots" content="index, follow" />
     <meta
       name="description"
-      content="Portfolio of Your Name, a computer science student and aspiring developer who builds web apps, joins hackathons, and learns in public."
+      content="Portfolio of Hemant Prakash, a COmputer Science and Engineering student having a specialisationn in Data Science and Machine Learning @ Central University of Jharkhand, Ranchi."
     />
 
     <!-- Social sharing. Absolute URLs (og:url, og:image, canonical) are added at build time from VITE_SITE_URL. -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Your Name — Student Portfolio" />
-    <meta property="og:title" content="Your Name — Computer Science Student & Developer" />
+    <meta
+      property="og:site_name"
+      content="Hemant Prakash — Student Portfolio"
+    />
+    <meta
+      property="og:title"
+      content="Hemant Prakash — Computer Science Student & Developer"
+    />
     <meta
       property="og:description"
       content="Computer science student and aspiring developer building useful web apps and learning in public."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Your Name — Computer Science Student & Developer" />
+    <meta
+      name="twitter:title"
+      content="Hemant Prakash — Computer Science Student & Developer"
+    />
     <meta
       name="twitter:description"
       content="Computer science student and aspiring developer building useful web apps and learning in public."
     />
 
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <title>Your Name — Computer Science Student & Developer</title>
+    <title>Hemant Prakash — Computer Science Student & Developer</title>
     <script>
       // Set the theme before first paint so the page never flashes.
       (function () {
         try {
-          var saved = localStorage.getItem('portfolio-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
+          var saved = localStorage.getItem("portfolio-theme");
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.classList.add("dark");
           }
         } catch (e) {}
       })();
