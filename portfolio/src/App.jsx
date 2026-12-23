@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import About from "./components/About";
+import Activities from "./components/Activities";
 import BackToTop from "./components/BackToTop";
 import Contact from "./components/Contact";
 import Education from "./components/Education";
@@ -34,6 +35,7 @@ export default function App() {
         <Experience />
         <Toolkit />
         <Education />
+        <Activities />
         <Testimonials />
         <Contact />
       </main>

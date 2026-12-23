@@ -157,7 +157,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="fixed inset-x-4 top-[86px] z-40 origin-top rounded-[28px] border border-line bg-surface p-5 shadow-soft sm:inset-x-7 lg:hidden"
+              className="fixed inset-x-4 top-[86px] z-40 max-h-[calc(100dvh-104px)] origin-top overflow-y-auto overscroll-contain rounded-[28px] border border-line bg-surface p-5 shadow-soft sm:inset-x-7 lg:hidden"
             >
               <div className="flex flex-col">
                 {orderedNavLinks.map((link, index) => {

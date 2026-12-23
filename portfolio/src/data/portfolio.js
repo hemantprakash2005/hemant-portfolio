@@ -1,8 +1,8 @@
 // ════════════════════════════════════════════════════════════════════════
-//  YOUR PORTFOLIO DATA — EDIT THIS FILE
+//  PORTFOLIO DATA — EDIT THIS FILE
 // ════════════════════════════════════════════════════════════════════════
 //  This site is set up for a student. Every sample value below is a
-//  placeholder. Replace it with your own details.
+//  placeholder. Replace it with own details.
 //
 //  HOW TO EDIT SAFELY:
 //  1. Change only the text between the quotes "like this".
@@ -16,27 +16,33 @@
 // ════════════════════════════════════════════════════════════════════════
 
 // ────────────────────────────────────────────────────────────────────────
-// 1. PROFILE — your name, role, email, links, and intro text
+// 1. PROFILE — name, role, email, links, and intro text
 // ────────────────────────────────────────────────────────────────────────
 export const profile = {
-  // Your full name, as you want it shown.
-  name: "Your Name",
-  // One or two letters for the round logo. Example: "AS" for Amit Sharma.
-  initials: "YN",
-  // Your main line. Keep it short.
+  //full name
+  name: "Hemant Prakash",
+  // One or two letters for the round logo.
+  initials: "HP",
+  // Your photo in the hero section. Put the file in the `public` folder
+  // and write its path here, starting with a slash. Example: "/portrait.jpg".
+  // If the file is missing, the hero shows your initials instead.
+  photo: "/portrait.jpg",
+  // Short description of the photo for screen readers.
+  photoAlt: "Portrait of Hemant Prakash",
+  //main line.
   role: "Computer Science Student & Aspiring Developer",
-  // Where you are from (shown on the contact card).
-  location: "Your City, Country",
-  // Your timezone (shown on the contact card).
-  timezone: "Your timezone · e.g. IST (UTC+5:30)",
-  // Your real email address. It is used for the email link, Copy button, and form.
-  email: "your.email@example.com",
+  // location (shown on the contact card).
+  location: "Katihar, Bihar, India",
+  // timezone (shown on the contact card).
+  timezone: "Delhi/Kolkata · e.g. IST (UTC+5:30)",
+  // email address. It is used for the email link, Copy button, and form.
+  email: "hemantprakash2005@gmail.com",
   // Small status text shown near the top of the page.
   availability: "Open to internships & collaborations",
   // Extra detail for the contact card.
   availabilityNote: "Available for summer 2027 internships",
-  // Your current course and batch. Shown under the hero buttons.
-  educationLine: "B.Tech in Computer Science · Class of 2028",
+  // current course and batch. Shown under the hero buttons.
+  educationLine: "B.Tech in Computer Science · Class of 2027",
 
   // Short introduction in the hero section.
   heroIntro:
@@ -54,15 +60,14 @@ export const profile = {
   },
 
   // Text for the small code window in the hero section.
-  // `stack` can be a list of tools: ["React", "Python"].
   codeCard: {
     name: "student",
     comment: "// learning by building",
     lines: [
       { key: "degree", value: "B.Tech CSE" },
-      { key: "year", value: "3rd Year" },
-      { key: "focus", value: "Web + AI" },
-      { key: "stack", value: ["React", "Python"] },
+      { key: "year", value: "4th Year" },
+      { key: "focus", value: "Web + AI/ML" },
+      { key: "stack", value: ["React", "Python", "Java"] },
       { key: "status", value: "Open to internships" },
     ],
   },
@@ -71,16 +76,23 @@ export const profile = {
   aboutLead:
     "I learn best by building. Every project on this site started with a small question: “Can I make this work?”",
   aboutBody: [
-    "I am currently in my third year of a B.Tech in Computer Science. Alongside coursework, I build small web apps, join hackathons, and practise data structures and algorithms.",
-    "I am looking for an internship or a junior developer role where I can work on real products, write clean code, and learn from experienced engineers. I am also happy to collaborate on open-source projects and student startups.",
+    "I am currently in my 4th year of a B.Tech in Computer Science. Alongside coursework, I build small web apps, learn machine learning, join hackathons, and practise data structures and algorithms.",
+    "I am looking for an internship where I can work on real products, write clean code, and learn from experienced engineers. I am also happy to collaborate on open-source projects and student startups.",
   ],
 
-  // Your links. Supported icon names: "github", "linkedin", "dribbble", "mail".
-  // Replace the platform home pages below with links to YOUR profiles.
+  // socials
   socials: [
-    { label: "GitHub", icon: "github", url: "https://github.com/" },
-    { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/" },
-    { label: "Email", icon: "mail", url: "mailto:your.email@example.com" },
+    {
+      label: "GitHub",
+      icon: "github",
+      url: "https://github.com/hemantprakash2005",
+    },
+    {
+      label: "LinkedIn",
+      icon: "linkedin",
+      url: "https://www.linkedin.com/in/hemant-prakash-74381929b/",
+    },
+    { label: "Email", icon: "mail", url: "mailto:hemantprakash2005@gmail.com" },
   ],
 };
 
@@ -88,13 +100,13 @@ export const profile = {
 // 2. NAVIGATION — menu labels and the section each one opens
 // ────────────────────────────────────────────────────────────────────────
 // Each `href` must match a section id on the page:
-// #home, #work, #about, #education, #experience, #skills, #contact.
-// The logo already opens the top of the page, so "Home" is not repeated here.
+// #home, #work, #about, #education, #experience, #activities, #skills, #contact.
 export const navLinks = [
   { label: "Projects", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Education", href: "#education" },
   { label: "Experience", href: "#experience" },
+  { label: "Activities", href: "#activities" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
@@ -118,10 +130,10 @@ export const marqueeItems = [
 // ────────────────────────────────────────────────────────────────────────
 // 4. ABOUT — quick numbers, how you learn, and what you enjoy working on
 // ────────────────────────────────────────────────────────────────────────
-// Four cards work best. Change the numbers to your real ones.
+// Four cards work best. Change the numbers  real ones.
 // The first card is lime green. Add `suffix: "/10"` to show a smaller unit.
 export const stats = [
-  { value: "8.4", suffix: "/10", label: "Current CGPA" },
+  { value: "9.17", suffix: "/10", label: "Current CGPA" },
   { value: "10+", label: "Projects built for class and fun" },
   { value: "3", label: "Hackathons and coding events" },
   { value: "2027", label: "Expected graduation year" },
@@ -167,11 +179,11 @@ export const services = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 5. PROJECTS — your best class projects, hackathons, or side projects
+// 5. PROJECTS — best class projects, hackathons, or side projects
 // ────────────────────────────────────────────────────────────────────────
 // Filter buttons above the project grid. They must match the `category`
 // values used in the projects below. "All" is added automatically by the page.
-export const filters = ["All", "Web App", "Website", "Open Source"];
+export const filters = ["All", "Web App", "Website", "Automation"];
 
 // Copy one project block to add another project. Keep every field.
 // `cover` chooses the artwork style. Options:
@@ -199,7 +211,10 @@ export const projects = [
     approach:
       "I designed the event feed and built the responsive front end. My teammates and I added filters for club and category, plus a small admin form so club members could post events without editing code.",
     results: [
-      { value: "3 pages", label: "Home feed, event details, and an admin form" },
+      {
+        value: "3 pages",
+        label: "Home feed, event details, and an admin form",
+      },
       { value: "Filters", label: "Browse events by club, category, and date" },
       { value: "Mobile-first", label: "Designed for phones before desktops" },
     ],
@@ -223,9 +238,15 @@ export const projects = [
     approach:
       "I built a planner that splits subjects into topics, lets me move tasks across the week, and records focus sessions. A small dashboard shows total study time and the next deadline without adding pressure.",
     results: [
-      { value: "Weekly view", label: "Plan tasks across all subjects in one grid" },
+      {
+        value: "Weekly view",
+        label: "Plan tasks across all subjects in one grid",
+      },
       { value: "Focus log", label: "Track study minutes and a daily streak" },
-      { value: "Offline-first", label: "Saves data in the browser with localStorage" },
+      {
+        value: "Offline-first",
+        label: "Saves data in the browser with localStorage",
+      },
     ],
     link: "",
   },
@@ -247,9 +268,15 @@ export const projects = [
     approach:
       "I created a warm, poster-like look with big serif type and strong colours. The site groups events by day, links each event to its rules, and includes a simple registration button that the team could update between events.",
     results: [
-      { value: "3 days", label: "Event schedule, rules, and venues in one place" },
+      {
+        value: "3 days",
+        label: "Event schedule, rules, and venues in one place",
+      },
       { value: "8 events", label: "Listed with descriptions and rules" },
-      { value: "Responsive", label: "Layout checked from small phones to projectors" },
+      {
+        value: "Responsive",
+        label: "Layout checked from small phones to projectors",
+      },
     ],
     link: "",
   },
@@ -273,7 +300,10 @@ export const projects = [
     results: [
       { value: "3 columns", label: "Backlog, in progress, and done" },
       { value: "Keyboard-first", label: "Quick actions from the command menu" },
-      { value: "Open source", label: "Code and setup notes are public on GitHub" },
+      {
+        value: "Open source",
+        label: "Code and setup notes are public on GitHub",
+      },
     ],
     link: "https://github.com/",
   },
@@ -288,82 +318,188 @@ export const education = [
   {
     period: "2023 — 2027",
     degree: "B.Tech in Computer Science & Engineering",
-    school: "Your College Name",
-    location: "Your City, Country",
-    score: "CGPA: 8.4 / 10",
+    school: "Central University of Jharkhand",
+    location: "Ranchi, JH, India",
+    score: "CGPA: 9.1 / 10",
     details:
       "Relevant coursework in data structures, algorithms, databases, operating systems, computer networks, and web development.",
-    coursework: ["Data Structures", "Algorithms", "DBMS", "Operating Systems", "Computer Networks"],
+    coursework: [
+      "Data Structures",
+      "Algorithms",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+      "Web Development",
+      "Software Engineering",
+      "Machine Learning",
+      "Data Analytics",
+    ],
   },
   {
     period: "2021 — 2023",
     degree: "Higher Secondary (Class XII) — Science",
-    school: "Your School Name",
-    location: "Your City, Country",
-    score: "Percentage: 88%",
+    school: "AAM Childrens Academy",
+    location: "Katihar, BR, India",
+    score: "Percentage: 90%",
     details: "Physics, Chemistry, Mathematics, and Computer Science.",
     coursework: ["Physics", "Chemistry", "Mathematics", "Computer Science"],
   },
 ];
 
-// Short achievements, activities, or responsibilities shown in the lime card
-// beside the education cards. Replace these with your real ones.
+// ────────────────────────────────────────────────────────────────────────
+// 6b. ACTIVITIES — co-curricular activities and positions of responsibility
+// ────────────────────────────────────────────────────────────────────────
+// Positions of responsibility. Copy one block to add another position.
+export const responsibilities = [
+  {
+    period: "October 2024 — December 2025",
+    role: "Co-Technical Secretary",
+    organisation: "Computer Society of India (CSI) - CUJ Chapter",
+    location: "Ranchi, JH, India",
+    summary: "Led technical activities for the student chapter and coordinated events.",
+    highlights: [
+      "Organised a two-day national seminar on Cyber Security in the Age of AI and ML",
+      "Coordinated technical workshops and sessions for members",
+    ],
+  },
+  {
+    period: "October 2024 — Present",
+    role: "Member",
+    organisation: "Computer Society of India (CSI) - CUJ Chapter",
+    location: "Ranchi, JH, India",
+    summary: "Active member of the student chapter and participant in its events.",
+    highlights: [],
+  },
+];
+
+// Co-curricular activities outside the classroom. Copy one block to add another.
+export const coCurricular = [
+  {
+    period: "2026",
+    title: "Runner-up, HackQubit-2026",
+    organisation: "RVS College of Engineering & Technology, Jamshedpur",
+    location: "JH",
+    summary: "Secured 2nd place in a 24-hour hackathon with a working team demo.",
+  },
+  {
+    period: "2025",
+    title: "Workshop on Data Analytics & Machine Learning",
+    organisation: "IIT Kharagpur",
+    location: "",
+    summary: "Attended a hands-on workshop on data analytics and machine learning.",
+  },
+  {
+    period: "2024 — Present",
+    title: "Campus hackathons and coding events",
+    organisation: "Central University of Jharkhand",
+    location: "",
+    summary: "Participated in hackathons, coding contests, and club sessions.",
+  },
+  {
+    period: "2023",
+    title: "2nd position in school, CBSE Class XII",
+    organisation: "AAM Childrens Academy, Katihar",
+    location: "BR",
+    summary: "Ranked 2nd in the school in the CBSE board examination.",
+  },
+];
+
+// Short achievements, activities, or responsibilities in the lime card
+// beside the education cards. Replace these with real ones.
 export const achievements = [
-  "Participated in a 24-hour college hackathon",
-  "Completed an online course in web development",
-  "Volunteered with the college coding club",
-  "Presented a project at a technical symposium",
+  "Runner-up at HackQubit-2026, a 24-hour hackathon at RVS College of Engineering & Technology, Jamshedpur, JH",
+  "2nd position in School in CBSE-2023 Board Examination",
+  "Attended a workshop on Data Analytics and Machine Learning at IIT Kharagpur",
 ];
 
 // ────────────────────────────────────────────────────────────────────────
 // 7. EXPERIENCE & ACTIVITIES — internships, clubs, hackathons, volunteering
 // ────────────────────────────────────────────────────────────────────────
 // No internship yet? That is normal. Delete that block and keep clubs,
-// hackathons, volunteering, or class projects as your experience.
+// hackathons, volunteering, or class projects as experience.
 // Newest item first. Three or four items work best.
 export const experience = [
   {
-    period: "Jun 2026 — Aug 2026",
-    role: "Web Development Intern",
-    company: "Company / Startup Name",
+    period: "October 2024 — Present",
+    role: "Member",
+    company: "Computer Society of India (CSI) - CUJ Chapter",
+    location: "On-site",
+    type: "Activity",
+    summary: "Been a member and Co-technical Secretary of the society",
+    highlights: [
+      "Co-Technical Secretary : October 2024 - December 2025",
+      "Organised a national-level seminar: Two-day National Seminar on Cyber Security in the Age of AI and ML",
+    ],
+    tech: [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Git-GitHub",
+      "FastAPI",
+      "Python",
+    ],
+  },
+  {
+    period: "May 2026 — July 2026",
+    role: "Summer Research Intern",
+    company: "IISER Bhopal",
+    location: "On-site",
+    type: "Internship",
+    summary:
+      "Developed an LLM-powered web platform for semantic retrieval of Geospatial Datasets. Researched dataset discovery through semantic search using Large Language Models. ",
+    highlights: [
+      "Built a web-app for geospatial dataset searching using React and FastAPI",
+      "Integrated the web-app to the geospatial dataset repositories like Google Earth Engine, NASA Earthdata, copernicus, and USGS Earth Explorer",
+      "Implemented LLM-based dataset searching",
+      "Fixed layout and accessibility bugs reported by mentor",
+    ],
+    tech: [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Git-GitHub",
+      "FastAPI",
+      "Python",
+    ],
+  },
+  {
+    period: "May 2025 - June 2025",
+    role: "Summer Research Intern",
+    company: "NIT Patna",
+    location: "On-site",
+    type: "Internship",
+    summary:
+      "Developed a model to detect the Human and AI generated text using Machine Learning and Deep Learning techniques. Worked on various models and techniques to improve the accuracy of the model. worked on other small projects related to Natural Language Processing.",
+    highlights: [
+      "Automated the generation of new article using LLM",
+      "Worked for the mapping of transliterated code-mixed information retrieval (CMIR-2025) of English-Bengali texts",
+      "Data collection and Dataset creation",
+    ],
+    tech: [
+      "Python",
+      "Machine Learning",
+      "Natural Language Processing",
+      "Data Collection",
+      "Data Cleaning",
+      "Numpy",
+      "Pandas",
+      "Scikit-learn",
+      "Matplotlib",
+    ],
+  },
+  {
+    period: "January 2025 — April 2025",
+    role: "Data Analyst Intern",
+    company: "Upskill India",
     location: "Remote",
     type: "Internship",
     summary:
-      "Worked with the front-end team to build responsive pages and fix small interface bugs. This was my first experience working on a real product with daily code reviews.",
+      "Worked to collect, organise, clean, and analyse data of colleges from various websites. Built dashboards and reports to help the team make decisions.",
     highlights: [
-      "Built 4 responsive pages with React and Tailwind CSS",
-      "Fixed layout and accessibility bugs reported by testers",
-      "Joined daily stand-ups and wrote clear notes for the team",
+      "Collected and cleaned data of colleges from multiple sources",
+      "Built dashboards and reports to help the team make decisions",
     ],
-    tech: ["React", "JavaScript", "Tailwind CSS", "Git"],
-  },
-  {
-    period: "2025 — Present",
-    role: "Core Member & Volunteer",
-    company: "Coding Club, Your College",
-    location: "On campus",
-    type: "Activity",
-    summary:
-      "Help organise coding workshops and peer-learning sessions for juniors. I enjoy making technical topics feel less intimidating for beginners.",
-    highlights: [
-      "Co-hosted a beginner workshop on Git and GitHub",
-      "Mentored first-year students during weekly problem-solving sessions",
-    ],
-    tech: ["C++", "Git", "Public speaking", "Teamwork"],
-  },
-  {
-    period: "2025",
-    role: "Hackathon Participant",
-    company: "College Hackathon",
-    location: "On campus",
-    type: "Hackathon",
-    summary:
-      "Built a working prototype with a small team in a 24-hour challenge. We focused on a simple idea and made sure the demo worked before the deadline.",
-    highlights: [
-      "Built the front end for a campus lost-and-found app",
-      "Presented the final demo to faculty and industry judges",
-    ],
-    tech: ["React", "Figma", "Teamwork"],
+    tech: ["MS Excel", "PowerBI", "Data Cleaning", "Data Collection"],
   },
 ];
 
@@ -377,12 +513,18 @@ export const skillGroups = [
   {
     icon: "Code2",
     title: "Languages",
-    items: ["C++", "Python", "Java", "JavaScript", "SQL", "HTML & CSS"],
+    items: ["C/C++", "Python", "Java", "JavaScript", "SQL"],
   },
   {
     icon: "MonitorSmartphone",
     title: "Web development",
-    items: ["React", "Tailwind CSS", "Node.js", "REST APIs", "Responsive design", "Git basics"],
+    items: [
+      "React",
+      "Tailwind CSS",
+      "FastAPI",
+      "Responsive design",
+      "React Native",
+    ],
   },
   {
     icon: "Database",
@@ -393,43 +535,43 @@ export const skillGroups = [
       "Operating systems",
       "Computer networks",
       "Problem solving",
+      "Software Engineering",
     ],
   },
   {
     icon: "Wrench",
     title: "Tools & platforms",
-    items: ["Git & GitHub", "VS Code", "Figma", "Postman", "Linux basics", "Vercel"],
+    items: ["Git & GitHub", "VS Code", "PowerBI", "Vercel", "Expo"],
   },
 ];
 
-// Courses and certificates. Add your real course name, provider, and year.
+// Courses and certificates. Add real course name, provider, and year.
 // `link` is optional. Leave it as "" if you do not have a certificate link.
 export const certifications = [
   {
-    title: "Web Development Course",
-    issuer: "Online learning platform",
+    title: "Supervised Machine Learning: Regression",
+    issuer: "Coursera - IBM",
     year: "2025",
-    link: "",
+    link: "https://www.coursera.org/account/accomplishments/verify/O3GHSTD2TSZF",
   },
   {
-    title: "Python for Data Science",
-    issuer: "Online learning platform",
+    title: "Exploratory Data Analysis for Machine Learning",
+    issuer: "Coursera - IBM",
     year: "2025",
-    link: "",
+    link: "https://www.coursera.org/account/accomplishments/verify/D5GBS0HVGIBX",
   },
   {
-    title: "Database Management Systems",
-    issuer: "Online certification course",
+    title: "Object-Oriented Programming Specialisation",
+    issuer: "Coursera - Goldsmiths, University of London",
     year: "2024",
-    link: "",
+    link: "https://www.coursera.org/account/accomplishments/specialization/QET09MJHII6S",
   },
 ];
 
 // Things you want to learn next. Shown as small tags.
 export const exploring = [
-  "Next.js",
-  "TypeScript",
   "Machine learning",
+  "Generative AI",
   "Open source",
   "System design",
 ];
@@ -475,5 +617,5 @@ export const projectTypes = [
   "Internship opportunity",
   "Freelance or project work",
   "Collaboration or open source",
-  "Just saying hi",
+  'Just saying "Hi" ',
 ];

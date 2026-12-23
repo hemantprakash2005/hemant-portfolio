@@ -8,6 +8,7 @@ export const APP_SECTIONS = [
   "#experience",
   "#skills",
   "#education",
+  "#activities",
   "#testimonials",
   "#contact",
 ];
