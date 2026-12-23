@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { navLinks, profile } from '../data/portfolio';
+import { profile } from '../data/portfolio';
+import { orderedNavLinks } from '../data/nav';
 import { useTheme } from '../hooks/useTheme';
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import Logo from './Logo';
@@ -20,7 +21,7 @@ export default function Navbar() {
   // Track the section in view and update the glass bar on scroll.
   useEffect(() => {
     // "home" is always tracked so no menu item is highlighted while the hero is in view.
-    const ids = ['home', ...navLinks.map((link) => link.href.slice(1))].filter(
+    const ids = ['home', ...orderedNavLinks.map((link) => link.href.slice(1))].filter(
       (id, index, all) => all.indexOf(id) === index,
     );
     let frame = 0;
@@ -29,11 +30,21 @@ export default function Navbar() {
       frame = 0;
       setScrolled(window.scrollY > 24);
 
-      const line = window.scrollY + Math.min(220, window.innerHeight * 0.34);
+      // Measure each section in the viewport so the result does not depend on
+      // nav order or on positioned ancestors (which make `offsetTop` wrong).
+      // The line sits just below where anchor links land (scroll padding +
+      // header) so the clicked section becomes active right away.
+      const line = Math.min(220, window.innerHeight * 0.34);
       let current = 'home';
+      let currentTop = -Infinity;
       ids.forEach((id) => {
         const section = document.getElementById(id);
-        if (section && section.offsetTop <= line) current = id;
+        if (!section) return;
+        const top = section.getBoundingClientRect().top;
+        if (top <= line && top > currentTop) {
+          currentTop = top;
+          current = id;
+        }
       });
 
       const atBottom =
@@ -83,7 +94,7 @@ export default function Navbar() {
             aria-label="Primary"
             className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1.5 backdrop-blur-md lg:flex"
           >
-            {navLinks.map((link) => {
+            {orderedNavLinks.map((link) => {
               const isActive = active === link.href.slice(1);
               return (
                 <a
@@ -149,7 +160,7 @@ export default function Navbar() {
               className="fixed inset-x-4 top-[86px] z-40 origin-top rounded-[28px] border border-line bg-surface p-5 shadow-soft sm:inset-x-7 lg:hidden"
             >
               <div className="flex flex-col">
-                {navLinks.map((link, index) => {
+                {orderedNavLinks.map((link, index) => {
                   const isActive = active === link.href.slice(1);
                   return (
                     <a
