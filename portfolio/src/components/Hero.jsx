@@ -1,13 +1,19 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, ChevronDown, GraduationCap, Palette } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  GraduationCap,
+  Palette,
+  X,
+} from "lucide-react";
+import { profile } from "../data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1];
 
 const headlineLine = {
-  hidden: { y: '112%' },
-  visible: { y: '0%', transition: { duration: 1, ease: EASE } },
+  hidden: { y: "112%" },
+  visible: { y: "0%", transition: { duration: 1, ease: EASE } },
 };
 
 const fadeUp = (delay = 0) => ({
@@ -20,14 +26,14 @@ function CodeValue({ value }) {
   if (Array.isArray(value)) {
     return (
       <>
-        {'['}
+        {"["}
         {value.map((item, index) => (
           <span key={`${item}-${index}`}>
-            {index > 0 ? ', ' : ''}
+            {index > 0 ? ", " : ""}
             <span className="text-[#ffd98a]">"{item}"</span>
           </span>
         ))}
-        {']'}
+        {"]"}
       </>
     );
   }
@@ -38,23 +44,26 @@ export default function Hero() {
   const heroRef = useRef(null);
   const [imageFailed, setImageFailed] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const heroLabel = profile.heroHeadline.lines
     .flat()
     .map((part) => part.text)
-    .join(' ')
-    .replace(/\s+/g, ' ')
+    .join(" ")
+    .replace(/\s+/g, " ")
     .trim();
   const hasPhoto = Boolean(profile.photo) && !imageFailed;
   const toggleCode = () => setCodeOpen((value) => !value);
+  const codeLines = profile.codeCard.lines;
+  const lineCount = codeLines.length + 3;
 
   const handlePointerMove = (event) => {
-    if (event.pointerType === 'touch') return;
+    if (event.pointerType === "touch") return;
     const element = heroRef.current;
     if (!element) return;
     const rect = element.getBoundingClientRect();
-    element.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-    element.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    element.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+    element.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
   };
 
   return (
@@ -65,7 +74,10 @@ export default function Hero() {
       className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-24"
     >
       {/* Backdrop: grid, soft cursor spotlight, and two blurred colour blooms. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <div className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_32%,black,transparent)]" />
         <div className="hero-glow absolute inset-0" />
         <div className="absolute -left-28 top-24 h-80 w-80 rounded-full bg-accent/25 blur-[110px]" />
@@ -80,9 +92,6 @@ export default function Hero() {
           <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted backdrop-blur sm:text-[11px]">
             <span className="pulse-dot h-2 w-2 rounded-full bg-accent-2" />
             {profile.availability}
-          </span>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:block sm:text-[11px]">
-            Student Portfolio — 2026
           </span>
         </motion.div>
 
@@ -109,9 +118,9 @@ export default function Hero() {
                     {line.map((part, partIndex) => (
                       <span
                         key={partIndex}
-                        className={`${part.italic ? 'italic' : ''} ${
-                          part.accent ? 'text-accent-2' : ''
-                        } ${part.underline ? 'relative inline-block' : ''}`}
+                        className={`${part.italic ? "italic" : ""} ${
+                          part.accent ? "text-accent-2" : ""
+                        } ${part.underline ? "relative inline-block" : ""}`}
                       >
                         {part.text}
                         {part.underline ? (
@@ -165,46 +174,63 @@ export default function Hero() {
             className="relative mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:col-span-5 lg:mx-0 lg:max-w-[420px] lg:justify-self-end"
             {...fadeUp(0.5)}
           >
-            <div className="relative">
-              {/* Offset lime backdrop */}
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-4 -right-3 h-[92%] w-[92%] rounded-[40px] bg-accent sm:-bottom-5 sm:-right-4"
-              />
+            {/* Stage keeps its size, so neither the page nor the text shifts */}
+            <div className="relative aspect-[4/5]">
+              {/* Lime card behind the photo. Holds the ribbon and frames the code card. */}
+              <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-[40px] bg-accent">
+                {/* Soft highlight and dot texture on the lime card */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[40px] bg-[radial-gradient(130%_100%_at_12%_0%,rgba(255,255,255,0.42),transparent_55%)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[40px] bg-[radial-gradient(rgba(19,26,5,0.2)_1px,transparent_1px)] opacity-35 [background-size:16px_16px]"
+                />
 
-              {/* Rotating "open to internships" seal */}
-              <div className="absolute -left-4 -top-7 z-20 grid h-[88px] w-[88px] place-items-center rounded-full border border-line bg-surface shadow-soft sm:-left-6 sm:h-[104px] sm:w-[104px]">
-                <svg aria-hidden="true" viewBox="0 0 100 100" className="animate-spin-slow absolute inset-0 h-full w-full">
-                  <defs>
-                    <path
-                      id="hero-seal-path"
-                      d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"
-                    />
-                  </defs>
-                  <text className="fill-ink font-mono text-[8px] font-semibold uppercase">
-                    <textPath href="#hero-seal-path" startOffset="0" letterSpacing="1.35">
-                      Open to internships • Say hello •
-                    </textPath>
-                  </text>
-                </svg>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-accent-ink">
-                  <ArrowUpRight size={17} strokeWidth={2.2} />
-                </span>
+                {/* Hanging ribbon attached to the lime card. Toggles the code card. */}
+                <motion.button
+                  type="button"
+                  onClick={toggleCode}
+                  aria-expanded={codeOpen}
+                  aria-controls="hero-code"
+                  aria-label={codeOpen ? "Hide code card" : "Show code card"}
+                  animate={{ y: codeOpen ? 5 : 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 13 }}
+                  className="ribbon-trigger absolute right-5 top-full z-30 -mt-px h-[104px] w-[42px] cursor-pointer drop-shadow-[0_14px_16px_rgba(0,0,0,0.22)] sm:right-7 sm:h-[112px] sm:w-[46px]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="ribbon-wave ribbon-tail flex h-full w-full items-start justify-center bg-accent pt-2.5 text-accent-ink"
+                  >
+                    <span className="whitespace-nowrap font-mono text-[9px] font-bold uppercase leading-none tracking-[0.12em] [writing-mode:vertical-rl]">
+                      CLICK HERE
+                    </span>
+                  </span>
+                  <ChevronDown
+                    size={13}
+                    strokeWidth={3}
+                    aria-hidden="true"
+                    className={`absolute bottom-2 left-1/2 z-10 -translate-x-1/2 transition-transform duration-300 ${
+                      codeOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </motion.button>
               </div>
 
-              {/* Portrait frame: click or tap the photo to toggle the code card */}
-              <button
+              {/* Photo card in front. Stays in place; the code card pulls down over it. */}
+              <motion.button
                 type="button"
                 onClick={toggleCode}
                 aria-expanded={codeOpen}
                 aria-controls="hero-code"
-                aria-label={codeOpen ? 'Hide code card' : 'Show code card'}
-                className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-[40px] border border-line bg-surface text-left shadow-soft"
+                aria-label={codeOpen ? "Hide code card" : "Show code card"}
+                className="group absolute inset-0 z-20 block w-full cursor-pointer overflow-hidden rounded-[40px] border border-ink/10 bg-surface text-left shadow-[0_30px_60px_-28px_rgba(0,0,0,0.55)]"
               >
                 <motion.span
                   className="block h-full w-full will-change-transform"
-                  animate={{ scale: codeOpen ? 1.05 : 1 }}
-                  whileHover={{ scale: codeOpen ? 1.05 : 1.03 }}
+                  animate={{ scale: codeOpen ? 1.06 : 1 }}
+                  whileHover={{ scale: codeOpen ? 1.06 : 1.03 }}
                   transition={{ duration: 0.6, ease: EASE }}
                 >
                   {hasPhoto ? (
@@ -217,18 +243,43 @@ export default function Hero() {
                       onError={() => setImageFailed(true)}
                     />
                   ) : (
-                    <span className="flex h-full w-full flex-col items-center justify-center gap-4 bg-surface px-6 text-center">
-                      <span className="grid h-28 w-28 place-items-center rounded-full bg-accent font-display text-[3.2rem] leading-none text-accent-ink sm:h-32 sm:w-32">
-                        {profile.initials}
+                    <span className="relative flex h-full w-full flex-col items-center justify-center gap-5 overflow-hidden bg-surface px-4 text-center">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_18%,rgba(201,246,90,0.22),transparent_60%)]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(140,150,130,0.16)_1px,transparent_1px)] opacity-60 [background-size:18px_18px]"
+                      />
+                      <span className="relative grid h-32 w-32 place-items-center rounded-full border border-accent/60 bg-accent/10 p-2 sm:h-36 sm:w-36">
+                        <span className="grid h-full w-full place-items-center rounded-full bg-accent font-display text-[3.4rem] leading-none tracking-[-0.02em] text-accent-ink sm:text-[4rem]">
+                          {profile.initials}
+                        </span>
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                        {profile.name}
+                      <span className="relative">
+                        <span className="block font-display text-[1.7rem] italic leading-none text-ink">
+                          {profile.name}
+                        </span>
+                        <span className="mt-2 block font-mono text-[8px] uppercase leading-relaxed tracking-[0.11em] text-muted sm:text-[9px]">
+                          {profile.educationLine}
+                        </span>
                       </span>
                     </span>
                   )}
                 </motion.span>
 
-                {/* Soft shade that deepens when the code card is open */}
+                {hasPhoto ? (
+                  <span className="pointer-events-none absolute bottom-4 left-4 z-10 inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs font-bold text-[#f5f4ec] backdrop-blur-md">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                    />
+                    <span className="truncate">{profile.name}</span>
+                  </span>
+                ) : null}
+
+                {/* Soft shade that deepens while the code card is pulled down */}
                 <motion.span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[#0b0e0c]"
@@ -236,99 +287,143 @@ export default function Hero() {
                   animate={{ opacity: codeOpen ? 0.4 : 0 }}
                   transition={{ duration: 0.4, ease: EASE }}
                 />
-              </button>
+              </motion.button>
 
-              {/* Code card: overlays the portrait, so the page never scrolls or shifts */}
-              <AnimatePresence>
-                {codeOpen && (
-                  <motion.div
-                    key="hero-code"
-                    id="hero-code"
-                    initial={{ opacity: 0, y: -48, scale: 0.93, rotate: -1.2 }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                      rotate: 0,
-                      transition: { type: 'spring', stiffness: 300, damping: 24, mass: 0.85 },
-                    }}
-                    exit={{
-                      opacity: 0,
-                      y: -18,
-                      scale: 0.97,
-                      transition: { duration: 0.2, ease: 'easeIn' },
-                    }}
-                    className="absolute inset-x-2 bottom-2 z-40 rounded-[24px] border border-line bg-surface p-2 shadow-[0_28px_60px_-24px_rgba(0,0,0,0.55)] sm:inset-x-3 sm:bottom-3"
-                  >
-                    <div className="flex items-center gap-2 px-2.5 py-1.5">
-                      <span className="flex gap-1.5" aria-hidden="true">
-                        <span className="h-2.5 w-2.5 rounded-full bg-accent-2/80" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-accent/90" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-muted/40" />
-                      </span>
-                      <span className="ml-2 truncate font-mono text-[10px] tracking-wide text-muted">
-                        {profile.codeCard.name}.config.ts
-                      </span>
-                      <span className="ml-auto hidden font-mono text-[9px] uppercase tracking-[0.14em] text-muted sm:block">
-                        main
-                      </span>
-                    </div>
+              {/* Clip layer for the code card, aligned with the lime card */}
+              <div className="pointer-events-none absolute inset-0 z-30 translate-x-2 translate-y-2 overflow-hidden rounded-[40px]">
+                <AnimatePresence>
+                  {codeOpen && (
+                    <motion.div
+                      key="hero-code"
+                      id="hero-code"
+                      initial={{
+                        y: reduceMotion ? 0 : "-112%",
+                        opacity: reduceMotion ? 0 : 1,
+                      }}
+                      animate={{
+                        y: 0,
+                        opacity: 1,
+                        transition: reduceMotion
+                          ? { duration: 0.2 }
+                          : {
+                              type: "spring",
+                              stiffness: 230,
+                              damping: 24,
+                              mass: 0.9,
+                            },
+                      }}
+                      exit={{
+                        y: reduceMotion ? 0 : "-112%",
+                        opacity: reduceMotion ? 0 : 1,
+                        transition: { duration: 0.32, ease: "easeIn" },
+                      }}
+                      className="pointer-events-auto absolute inset-x-2 bottom-2 overflow-hidden rounded-[22px] border border-white/10 bg-[#0f130d] shadow-[0_26px_60px_-22px_rgba(0,0,0,0.72)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#c9f65a]/80 to-transparent"
+                      />
 
-                    <pre className="no-scrollbar overflow-x-auto rounded-[16px] bg-[#11150f] p-3 font-mono text-[10px] leading-[1.7] text-[#e9e8df] sm:p-3.5 sm:text-[11.5px]">
-                      <code>
-                        <span className="text-[#8d968a]">{profile.codeCard.comment}</span>
-                        {'\n'}
-                        <span className="text-[#ff9278]">const</span>{' '}
-                        <span className="text-[#c9f65a]">{profile.codeCard.name}</span>
-                        {' = {\n'}
-                        {profile.codeCard.lines.map((line) => (
-                          <span key={line.key}>
-                            {'  '}
-                            {line.key}: <CodeValue value={line.value} />,{'\n'}
-                          </span>
-                        ))}
-                        {'};'}
-                        <span className="animate-blink ml-1 inline-block h-[1.05em] w-[0.5em] translate-y-[0.18em] bg-[#c9f65a]" />
-                      </code>
-                    </pre>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-3.5 py-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#c9f65a] font-mono text-[8px] font-extrabold tracking-tight text-[#131a05]"
+                        >
+                          TS
+                        </span>
+                        <span className="truncate font-mono text-[10px] font-medium tracking-wide text-[#d7dbd2]">
+                          {profile.codeCard.name}.config.ts
+                        </span>
+                        <button
+                          type="button"
+                          onClick={toggleCode}
+                          aria-label="Close code card"
+                          className="ml-auto grid h-6 w-6 cursor-pointer place-items-center rounded-full text-[#9aa397] transition-colors hover:bg-white/10 hover:text-white"
+                        >
+                          <X size={13} strokeWidth={2.4} aria-hidden="true" />
+                        </button>
+                      </div>
 
-              {/* Hanging ribbon with a cut tail. Also toggles the code card. */}
-              <button
-                type="button"
-                onClick={toggleCode}
-                aria-expanded={codeOpen}
-                aria-controls="hero-code"
-                aria-label={codeOpen ? 'Hide code card' : 'Show code card'}
-                className="ribbon-trigger absolute right-7 top-full z-30 -mt-px h-[104px] w-[42px] cursor-pointer drop-shadow-[0_14px_16px_rgba(0,0,0,0.22)] sm:right-9 sm:h-[112px] sm:w-[46px]"
-              >
-                <span
+                      <div className="flex">
+                        <div
+                          aria-hidden="true"
+                          className="select-none border-r border-white/[0.06] bg-white/[0.02] py-3 pl-2 pr-1.5 text-right font-mono text-[10px] leading-[1.8] text-[#55604f] sm:pl-2.5 sm:pr-2 sm:text-[11px]"
+                        >
+                          {Array.from({ length: lineCount }, (_, index) => (
+                            <div key={index}>{index + 1}</div>
+                          ))}
+                        </div>
+
+                        <pre className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-pre py-3 pl-2 pr-2 font-mono text-[10px] leading-[1.8] text-[#e9e8df] sm:pl-3 sm:pr-2.5 sm:text-[11px]">
+                          <code>
+                            <span className="text-[#7f8a78]">
+                              {profile.codeCard.comment}
+                            </span>
+                            {"\n"}
+                            <span className="text-[#ff9278]">const</span>{" "}
+                            <span className="text-[#c9f65a]">
+                              {profile.codeCard.name}
+                            </span>{" "}
+                            <span className="text-[#6f7a69]">=</span> {"{\n"}
+                            {codeLines.map((line) => (
+                              <span key={line.key}>
+                                {"  "}
+                                <span className="text-[#a9b3a2]">
+                                  {line.key}
+                                </span>
+                                <span className="text-[#6f7a69]">:</span>{" "}
+                                <CodeValue value={line.value} />
+                                <span className="text-[#6f7a69]">,</span>
+                                {"\n"}
+                              </span>
+                            ))}
+                            <span className="text-[#6f7a69]">{"};"}</span>
+                            <span className="animate-blink ml-1 inline-block h-[1.05em] w-[0.5em] translate-y-[0.18em] bg-[#c9f65a]" />
+                          </code>
+                        </pre>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Rotating "open to internships" seal */}
+              <div className="absolute -left-4 -top-7 z-40 grid h-[88px] w-[88px] place-items-center rounded-full border border-line bg-surface shadow-soft sm:-left-6 sm:h-[104px] sm:w-[104px]">
+                <svg
                   aria-hidden="true"
-                  className="ribbon-wave ribbon-tail flex h-full w-full items-start justify-center bg-accent pt-2.5 text-accent-ink"
+                  viewBox="0 0 100 100"
+                  className="animate-spin-slow absolute inset-0 h-full w-full"
                 >
-                  <span className="whitespace-nowrap font-mono text-[9px] font-bold uppercase leading-none tracking-[0.12em] [writing-mode:vertical-rl]">
-                    Code card
-                  </span>
+                  <defs>
+                    <path
+                      id="hero-seal-path"
+                      d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text className="fill-ink font-mono text-[8px] font-semibold uppercase">
+                    <textPath
+                      href="#hero-seal-path"
+                      startOffset="0"
+                      letterSpacing="1.35"
+                    >
+                      Open to internships • Say hello •
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-accent-ink">
+                  <ArrowUpRight size={17} strokeWidth={2.2} />
                 </span>
-                <ChevronDown
-                  size={13}
-                  strokeWidth={2.6}
-                  aria-hidden="true"
-                  className={`absolute bottom-2 left-1/2 z-10 -translate-x-1/2 transition-transform duration-300 ${
-                    codeOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
+              </div>
 
               {/* Floating label, top right */}
-              <div className="animate-float absolute -top-5 right-0 z-20 flex items-center gap-3 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-soft backdrop-blur sm:-right-4">
+              <div className="animate-float absolute -top-5 right-0 z-40 flex items-center gap-3 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-soft backdrop-blur sm:-right-4">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
                   <Palette size={18} strokeWidth={2} />
                 </span>
                 <span>
-                  <span className="block text-sm font-extrabold leading-tight">Learn × Build</span>
+                  <span className="block text-sm font-extrabold leading-tight">
+                    Learn × Build
+                  </span>
                   <span className="block font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
                     One step at a time
                   </span>
@@ -338,7 +433,10 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <motion.div className="mt-14 flex justify-center lg:mt-6" {...fadeUp(0.95)}>
+        <motion.div
+          className="mt-14 flex justify-center lg:mt-6"
+          {...fadeUp(0.95)}
+        >
           <a
             href="#work"
             className="group inline-flex flex-col items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-ink"
@@ -347,8 +445,12 @@ export default function Hero() {
             <span className="block h-8 w-px overflow-hidden bg-line">
               <motion.span
                 className="block h-4 w-px bg-ink"
-                animate={{ y: ['-110%', '220%'] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                animate={{ y: ["-110%", "220%"] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               />
             </span>
           </a>

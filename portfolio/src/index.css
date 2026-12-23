@@ -348,10 +348,16 @@
 @keyframes ribbon-wave {
   0%,
   100% {
-    transform: rotate(-3deg) skewX(-2.5deg);
+    transform: rotate(-4.5deg) skewX(-3deg);
+  }
+  25% {
+    transform: rotate(-1deg) skewX(1deg);
   }
   50% {
-    transform: rotate(3deg) skewX(2.5deg);
+    transform: rotate(4.5deg) skewX(3deg);
+  }
+  75% {
+    transform: rotate(1deg) skewX(-1deg);
   }
 }
 
@@ -361,7 +367,7 @@
 }
 
 .ribbon-wave {
-  animation: ribbon-wave 3.4s ease-in-out infinite;
+  animation: ribbon-wave 3s ease-in-out infinite;
   transform-origin: top center;
   will-change: transform;
 }
