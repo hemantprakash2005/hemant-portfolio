@@ -1,6 +1,7 @@
-import { navLinks, profile } from '../data/portfolio';
-import Logo from './Logo';
-import SocialIcon from './SocialIcon';
+import { orderedNavLinks } from "../data/nav";
+import { profile } from "../data/portfolio";
+import Logo from "./Logo";
+import SocialIcon from "./SocialIcon";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -12,8 +13,9 @@ export default function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              {profile.role}. Looking for an internship where I can learn and contribute. Based in{' '}
-              {profile.location}.
+              {profile.role}. Looking for an internship where I can learn and
+              contribute. <br />
+              Based in {profile.location}.
             </p>
           </div>
 
@@ -23,7 +25,7 @@ export default function Footer() {
                 Explore
               </p>
               <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm">
-                {navLinks.map((link) => (
+                {orderedNavLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
@@ -42,13 +44,13 @@ export default function Footer() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {profile.socials.map((social) => {
-                  const external = social.url.startsWith('http');
+                  const external = social.url.startsWith("http");
                   return (
                     <a
                       key={social.label}
                       href={social.url}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noreferrer noopener' : undefined}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noreferrer noopener" : undefined}
                       aria-label={social.label}
                       title={social.label}
                       className="icon-btn h-10 w-10"
@@ -65,15 +67,6 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {profile.name}. All rights reserved.
-          </p>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Built with React, Tailwind CSS &amp; Motion</span>
-            <span aria-hidden="true" className="opacity-40">
-              ·
-            </span>
-            <a href="#home" className="font-bold text-ink transition-colors hover:text-accent-2">
-              Back to top ↑
-            </a>
           </p>
         </div>
       </div>
