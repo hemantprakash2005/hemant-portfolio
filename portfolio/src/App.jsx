@@ -1,5 +1,4 @@
 import { MotionConfig } from "motion/react";
-import About from "./components/About";
 import Activities from "./components/Activities";
 import BackToTop from "./components/BackToTop";
 import Contact from "./components/Contact";

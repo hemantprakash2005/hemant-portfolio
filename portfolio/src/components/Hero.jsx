@@ -52,7 +52,19 @@ export default function Hero() {
   const [codeOpen, setCodeOpen] = useState(false);
   const [stageHeight, setStageHeight] = useState(0);
   const [codeHeight, setCodeHeight] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches
+  );
   const reduceMotion = useReducedMotion();
+
+  // The code card and the ribbon only show on large screens.
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   // Measure the stage and the code card, so the portrait stops exactly
   // where the code card begins.
@@ -69,7 +81,7 @@ export default function Hero() {
     observer.observe(stage);
     observer.observe(card);
     return () => observer.disconnect();
-  }, []);
+  }, [isDesktop]);
 
   const heroLabel = profile.heroHeadline.lines
     .flat()
@@ -88,6 +100,16 @@ export default function Hero() {
       ? Math.max(stageHeight - codeHeight - CARD_GAP, 0)
       : stageHeight;
   const cardTransition = reduceMotion ? { duration: 0.15 } : CARD_MOTION;
+  const PortraitRoot = isDesktop ? motion.button : motion.div;
+  const portraitProps = isDesktop
+    ? {
+        type: "button",
+        onClick: toggleCode,
+        "aria-expanded": codeOpen,
+        "aria-controls": "hero-code",
+        "aria-label": codeOpen ? "Hide code card" : "Show code card",
+      }
+    : {};
 
   const handlePointerMove = (event) => {
     if (event.pointerType === "touch") return;
@@ -103,7 +125,7 @@ export default function Hero() {
       id="home"
       ref={heroRef}
       onPointerMove={handlePointerMove}
-      className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-24"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden pb-6 pt-24 sm:pt-32 lg:pb-8 lg:pt-24"
     >
       {/* Backdrop: grid, soft cursor spotlight, and two blurred colour blooms. */}
       <div
@@ -116,9 +138,9 @@ export default function Hero() {
         <div className="absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-accent-2/15 blur-[120px]" />
       </div>
 
-      <div className="section-shell relative">
+      <div className="section-shell relative flex flex-1 flex-col">
         <motion.div
-          className="flex flex-wrap items-center justify-between gap-3"
+          className="flex shrink-0 flex-wrap items-center justify-between gap-3"
           {...fadeUp(0.05)}
         >
           <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted backdrop-blur sm:text-[11px]">
@@ -127,9 +149,10 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <div className="mt-7 grid gap-14 lg:mt-6 lg:grid-cols-12 lg:items-start lg:gap-10">
-          {/* Headline, intro, calls to action, and current course */}
-          <motion.div className="lg:col-span-7" {...fadeUp(0.3)}>
+        <div className="mt-7 flex flex-1 flex-col lg:mt-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Headline, intro, calls to action, and current course.
+              Hidden on small screens so the portrait fits on the first screen. */}
+          <motion.div className="hidden lg:col-span-7 lg:block" {...fadeUp(0.3)}>
             <h1
               aria-label={heroLabel}
               className="font-display text-[clamp(2.6rem,5.6vw,5.1rem)] leading-[0.9] tracking-[-0.03em]"
@@ -203,7 +226,7 @@ export default function Hero() {
 
           {/* Portrait composition */}
           <motion.div
-            className="relative mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:col-span-5 lg:mx-0 lg:max-w-[420px] lg:justify-self-end"
+            className="relative mx-auto my-auto w-full max-w-[min(330px,max(160px,calc((100svh_-_290px)*0.8)))] sm:max-w-[min(360px,max(160px,calc((100svh_-_290px)*0.8)))] lg:col-span-5 lg:mx-0 lg:my-0 lg:max-w-[min(420px,max(220px,calc((100svh_-_290px)*0.8)))] lg:justify-self-end"
             {...fadeUp(0.5)}
           >
             {/* Stage keeps its size, so neither the page nor the text shifts */}
@@ -222,13 +245,9 @@ export default function Hero() {
               </div>
 
               {/* Photo card in front. Rolls up to make room for the code card. */}
-              <motion.button
-                type="button"
-                onClick={toggleCode}
-                aria-expanded={codeOpen}
-                aria-controls="hero-code"
-                aria-label={codeOpen ? "Hide code card" : "Show code card"}
-                className="group absolute left-0 right-0 top-0 z-20 block w-full cursor-pointer overflow-hidden rounded-[40px] border border-ink/10 bg-surface text-left shadow-[0_30px_60px_-28px_rgba(0,0,0,0.55)] will-change-[height]"
+              <PortraitRoot
+                {...portraitProps}
+                className="group absolute left-0 right-0 top-0 z-20 block w-full overflow-hidden rounded-[40px] border border-ink/10 bg-surface text-left shadow-[0_30px_60px_-28px_rgba(0,0,0,0.55)] will-change-[height] lg:cursor-pointer"
                 initial={false}
                 animate={{ height: portraitHeight }}
                 transition={cardTransition}
@@ -293,9 +312,10 @@ export default function Hero() {
                   animate={{ opacity: codeOpen ? 0.4 : 0 }}
                   transition={{ duration: 0.4, ease: EASE }}
                 />
-              </motion.button>
+              </PortraitRoot>
 
               {/* Clip layer for the code card, aligned with the lime card */}
+              {isDesktop ? (
               <div className="pointer-events-none absolute inset-0 z-30 translate-x-2 translate-y-2 overflow-hidden rounded-[40px]">
                 <motion.div
                   ref={codeCardRef}
@@ -375,8 +395,10 @@ export default function Hero() {
                   </div>
                 </motion.div>
               </div>
+              ) : null}
 
               {/* Hanging ribbon attached to the lime card. Toggles the code card. */}
+              {isDesktop ? (
               <motion.button
                 type="button"
                 onClick={toggleCode}
@@ -404,9 +426,10 @@ export default function Hero() {
                   }`}
                 />
               </motion.button>
+              ) : null}
 
               {/* Rotating "open to internships" seal */}
-              <div className="absolute -left-4 -top-7 z-40 grid h-[88px] w-[88px] place-items-center rounded-full border border-line bg-surface shadow-soft sm:-left-6 sm:h-[104px] sm:w-[104px]">
+              <div className="absolute -left-4 -top-6 z-40 grid h-[76px] w-[76px] place-items-center rounded-full border border-line bg-surface shadow-soft sm:-left-6 sm:-top-7 sm:h-[104px] sm:w-[104px]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 100 100"
@@ -428,13 +451,13 @@ export default function Hero() {
                     </textPath>
                   </text>
                 </svg>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-accent-ink">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-accent-ink sm:h-9 sm:w-9">
                   <ArrowUpRight size={17} strokeWidth={2.2} />
                 </span>
               </div>
 
               {/* Floating label, top right */}
-              <div className="animate-float absolute -top-5 right-0 z-40 flex items-center gap-3 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-soft backdrop-blur sm:-right-4">
+              <div className="animate-float absolute -top-5 right-0 z-40 hidden items-center gap-3 rounded-2xl border border-line bg-surface/95 px-4 py-3 shadow-soft backdrop-blur sm:-right-4 sm:flex">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
                   <Palette size={18} strokeWidth={2} />
                 </span>
@@ -452,7 +475,7 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className="mt-14 flex justify-center lg:mt-6"
+          className="mt-auto flex shrink-0 justify-center pt-10 lg:pt-6"
           {...fadeUp(0.95)}
         >
           <a

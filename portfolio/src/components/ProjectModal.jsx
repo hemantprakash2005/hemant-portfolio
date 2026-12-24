@@ -167,7 +167,7 @@ export default function ProjectModal({ project, onClose }) {
                   {meta.map((item) => (
                     <div
                       key={item.label}
-                      className="min-w-[140px] flex-1 rounded-2xl border border-line bg-bg/55 px-4 py-3.5"
+                      className="basis-[calc(50%-0.375rem)] rounded-2xl border border-line bg-bg/55 px-4 py-3.5 sm:min-w-[140px] sm:flex-1"
                     >
                       <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
                         {item.label}
