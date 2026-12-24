@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { filters, projects } from '../data/portfolio';
-import ProjectCover from './ProjectCover';
+import { projects } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
 import Reveal from './Reveal';
 import { sortByTime } from '../utils/sortByTime';
+import { toCategories } from '../utils/categories';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -15,7 +15,14 @@ export default function Work() {
   const closeModal = useCallback(() => setSelected(null), []);
 
   const orderedProjects = sortByTime(projects);
-  const visible = filter === 'All' ? orderedProjects : orderedProjects.filter((project) => project.category === filter);
+  const filters = [
+    'All',
+    ...new Set(orderedProjects.flatMap((project) => toCategories(project.category))),
+  ];
+  const visible =
+    filter === 'All'
+      ? orderedProjects
+      : orderedProjects.filter((project) => toCategories(project.category).includes(filter));
 
   const projectYears = projects
     .map((project) => Number(project.year))
@@ -81,7 +88,9 @@ export default function Work() {
 
         <motion.div layout className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
           <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project, index) => (
+            {visible.map((project, index) => {
+              const categories = toCategories(project.category);
+              return (
               <motion.article
                 key={project.id}
                 layout
@@ -97,17 +106,43 @@ export default function Work() {
                   aria-label={`Open case study: ${project.title}`}
                   className="group flex h-full w-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface text-left transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-ink/25 hover:shadow-soft"
                 >
-                  <div className="relative h-[250px] shrink-0 overflow-hidden sm:h-[310px] lg:h-[338px]">
-                    <ProjectCover variant={project.cover} />
-                    <span className="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-ink shadow-soft transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-ink group-hover:text-bg">
-                      <ArrowUpRight size={19} strokeWidth={2.1} />
-                    </span>
-                    <span className="absolute bottom-5 left-5 z-10 rounded-full border border-line bg-surface/90 px-3 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink backdrop-blur">
-                      {project.category}
-                    </span>
-                  </div>
+                  {project.image ? (
+                    <div className="relative h-[250px] shrink-0 overflow-hidden sm:h-[310px] lg:h-[338px]">
+                      <img
+                        src={project.image}
+                        alt={`Screenshot of ${project.title}`}
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none';
+                        }}
+                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface text-ink shadow-soft transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:bg-ink group-hover:text-bg">
+                        <ArrowUpRight size={19} strokeWidth={2.1} />
+                      </span>
+                      <div className="absolute bottom-5 left-5 z-10 flex flex-wrap gap-1.5">
+                        {categories.map((category) => (
+                          <span
+                            key={category}
+                            className="rounded-full border border-line bg-surface/90 px-3 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-ink backdrop-blur"
+                          >
+                            {category}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
 
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    {!project.image && categories.length ? (
+                      <div className="mb-3 flex flex-wrap gap-1.5">
+                        {categories.map((category) => (
+                          <span key={category} className="tag">
+                            {category}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="font-display text-[2rem] leading-none tracking-[-0.02em] sm:text-[2.35rem]">
                         {project.title}
@@ -137,7 +172,8 @@ export default function Work() {
                   </div>
                 </button>
               </motion.article>
-            ))}
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 

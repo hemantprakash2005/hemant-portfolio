@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
-import ProjectCover from "./ProjectCover";
+import { toCategories } from "../utils/categories";
 
 const EASE = [0.22, 1, 0.36, 1];
 const FOCUSABLE =
@@ -87,8 +87,21 @@ export default function ProjectModal({ project, onClose }) {
             transition={{ duration: 0.42, ease: EASE }}
             className="relative z-10 flex max-h-[93vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[28px] border border-line bg-surface shadow-2xl sm:max-h-[88vh] sm:rounded-[32px]"
           >
-            <div className="relative h-[200px] shrink-0 sm:h-[260px]">
-              <ProjectCover variant={project.cover} />
+            <div
+              className={`relative shrink-0 ${
+                project.image ? "h-[200px] sm:h-[260px]" : "h-14 sm:h-16"
+              }`}
+            >
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt=""
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : null}
               <button
                 ref={closeRef}
                 type="button"
@@ -102,7 +115,11 @@ export default function ProjectModal({ project, onClose }) {
 
             <div className="overflow-y-auto overscroll-contain p-6 sm:p-9">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="tag">{project.category}</span>
+                {toCategories(project.category).map((category) => (
+                  <span key={category} className="tag">
+                    {category}
+                  </span>
+                ))}
                 <span className="tag">{project.year}</span>
                 {project.link ? (
                   <a

@@ -437,45 +437,6 @@
   animation: pulse-dot 2.2s ease-out infinite;
 }
 
-/* ── Project card artwork ────────────────────────────────── */
-.cover-window {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
-}
-
-.group:hover .cover-window,
-.group:focus-visible .cover-window {
-  transform: translateY(-7px) scale(1.012);
-}
-
-.cover-bar {
-  transform-origin: bottom;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.group:hover .cover-bar {
-  transform: scaleY(1.14);
-}
-
-.cover-dash {
-  stroke-dasharray: 620;
-  stroke-dashoffset: 620;
-  animation: draw-line 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes draw-line {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.cover-kanban-card {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.group:hover .cover-kanban-card {
-  transform: translateY(-5px);
-}
-
 /* ── Hero spotlight ──────────────────────────────────────── */
 .hero-glow {
   background: radial-gradient(

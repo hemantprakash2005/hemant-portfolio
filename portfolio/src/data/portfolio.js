@@ -183,28 +183,27 @@ export const services = [
 // ────────────────────────────────────────────────────────────────────────
 // 5. PROJECTS — best class projects, hackathons, or side projects
 // ────────────────────────────────────────────────────────────────────────
-// Filter buttons above the project grid. They must match the `category`
-// values used in the projects below. "All" is added automatically by the page.
-export const filters = ["All", "Web App", "Website", "Automation"];
+// Filter buttons above the project grid are built from the `category` values
+// used in the projects below. A project can have one category or a list.
+// Example: category: ["Web App", "Hardware Automation"].
 
 // Copy one project block to add another project. Keep every field.
-// `cover` chooses the artwork style. Options:
-//   "dashboard" — lime dashboard window
-//   "analytics" — blue chart window
-//   "editorial" — coral layout with two photos
-//   "kanban"    — dark three-column task board
+// `image` is a real screenshot. Put the file in `public/covers/` and write its
+// path here, starting with a slash. Example: "/covers/helio-track.png".
+// Leave it as "" to hide the screenshot.
 // `link` is optional. Leave it as "" to hide the "Visit project" link.
 export const projects = [
   {
-    id: "campus-connect", // must be unique, short, and have no spaces
-    title: "Campus Connect",
-    category: "Web App",
+    id: "helio-track", // must be unique, short, and have no spaces
+    title: "HelioTrack: Solar Panel Tracker",
+    category: ["Web App", "Hardware Automation"],
+    image: "",
     year: "2026",
-    tagline: "One place for college events, notices, and club updates.",
+    tagline:
+      "A solar tracking system that optimizes energy capture using a ESP-32 along with web interface for analysis.",
     summary:
       "Students often miss workshops and exam notices that are spread across notice boards and chat groups. Campus Connect brings them into one simple feed.",
-    cover: "dashboard",
-    role: "Front-end developer & UI designer",
+    role: "Hardware",
     timeline: "4 weeks",
     team: "Team of 3 for a Web Technologies course",
     tech: ["React", "Tailwind CSS", "Node.js", "MongoDB"],
@@ -220,17 +219,17 @@ export const projects = [
       { value: "Filters", label: "Browse events by club, category, and date" },
       { value: "Mobile-first", label: "Designed for phones before desktops" },
     ],
-    link: "",
+    link: "https://github.com/DiwakarSingh16/3D-Helio-Track",
   },
   {
     id: "studysync",
     title: "StudySync",
-    category: "Web App",
+    category: ["Web App"],
+    image: "",
     year: "2025",
     tagline: "A study planner that turns a syllabus into a weekly plan.",
     summary:
       "A personal project to make exam preparation less stressful. StudySync breaks a syllabus into small tasks and shows where the week’s study time is going.",
-    cover: "analytics",
     role: "Solo project — design and development",
     timeline: "3 weeks",
     team: "Solo project",
@@ -255,12 +254,12 @@ export const projects = [
   {
     id: "campus-fest",
     title: "Campus Fest Website",
-    category: "Website",
+    category: ["Website"],
+    image: "",
     year: "2025",
     tagline: "A bold event site for our annual college cultural fest.",
     summary:
       "Our fest needed a site that worked on a phone and looked good in posters and stories. I designed the visual style and built the site with a small team from the design club.",
-    cover: "editorial",
     role: "Design lead & front-end developer",
     timeline: "3 weeks",
     team: "Design club team of 5",
@@ -285,12 +284,12 @@ export const projects = [
   {
     id: "taskflow",
     title: "TaskFlow",
-    category: "Open Source",
+    category: ["Open Source"],
+    image: "",
     year: "2024",
     tagline: "A simple kanban board for student project teams.",
     summary:
       "A small, keyboard-friendly task board I built to learn how drag-and-drop and local storage work. It is open source and still getting small improvements each semester.",
-    cover: "kanban",
     role: "Creator & maintainer",
     timeline: "Ongoing",
     team: "Open-source contributors",
@@ -403,13 +402,6 @@ export const coCurricular = [
       "Attended a hands-on workshop on data analytics and machine learning.",
   },
   {
-    period: "2023",
-    title: "2nd position in school, CBSE Class XII",
-    organisation: "AAM Childrens Academy, Katihar",
-    location: "BR",
-    summary: "Ranked 2nd in the school in the CBSE board examination.",
-  },
-  {
     period: "2015-2021",
     title: "Rajgya Purushkar Scout",
     organisation: "Bharat Scouts and Guides, Katihar HQ",
@@ -423,8 +415,8 @@ export const coCurricular = [
 // beside the education cards. Replace these with real ones.
 export const achievements = [
   "Runner-up at HackQubit-2026, a 24-hour hackathon at RVS College of Engineering & Technology, Jamshedpur, JH",
-  "2nd position in School in CBSE-2023 Board Examination",
   "Attended a workshop on Data Analytics and Machine Learning at IIT Kharagpur",
+  "2nd position in School in CBSE-2023 Board Examination",
 ];
 
 // ────────────────────────────────────────────────────────────────────────
