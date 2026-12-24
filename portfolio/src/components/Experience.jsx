@@ -1,8 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { experience } from '../data/portfolio';
 import Reveal from './Reveal';
+import { sortByTime } from '../utils/sortByTime';
 
 export default function Experience() {
+  const orderedExperience = sortByTime(experience);
+
   return (
     <section id="experience" className="relative scroll-mt-24 py-24 sm:py-28 lg:py-36">
       <div className="section-shell">
@@ -22,7 +25,7 @@ export default function Experience() {
         </div>
 
         <ol className="mt-12 space-y-4 sm:mt-16">
-          {experience.map((job, index) => (
+          {orderedExperience.map((job, index) => (
             <Reveal key={`${job.company}-${job.period}`} delay={index * 0.05}>
               <li className="group relative grid gap-5 overflow-hidden rounded-[28px] border border-line bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-soft sm:p-8 lg:grid-cols-12 lg:gap-8">
                 <span
@@ -39,7 +42,7 @@ export default function Experience() {
                     <span className="tag">{job.location}</span>
                   </div>
                   <p className="mt-5 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted lg:block">
-                    Chapter {String(index + 1).padStart(2, '0')} / {String(experience.length).padStart(2, '0')}
+                    Chapter {String(index + 1).padStart(2, '0')} / {String(orderedExperience.length).padStart(2, '0')}
                   </p>
                 </div>
 

@@ -11,10 +11,13 @@ import {
 } from 'lucide-react';
 import { certifications, exploring, skillGroups } from '../data/portfolio';
 import Reveal from './Reveal';
+import { sortByTime } from '../utils/sortByTime';
 
 const icons = { Code2, MonitorSmartphone, Database, PenTool, Server, Wrench };
 
 export default function Toolkit() {
+  const orderedCertifications = sortByTime(certifications, (cert) => cert.year);
+
   return (
     <section
       id="skills"
@@ -88,7 +91,7 @@ export default function Toolkit() {
                 </div>
 
                 <ul className="mt-6 space-y-4">
-                  {certifications.map((cert) => {
+                  {orderedCertifications.map((cert) => {
                     const body = (
                       <>
                         <span className="block">

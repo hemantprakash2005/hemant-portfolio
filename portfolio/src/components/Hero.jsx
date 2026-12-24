@@ -85,8 +85,8 @@ export default function Hero() {
     stageHeight === 0
       ? "100%"
       : codeOpen
-        ? Math.max(stageHeight - codeHeight - CARD_GAP, 0)
-        : stageHeight;
+      ? Math.max(stageHeight - codeHeight - CARD_GAP, 0)
+      : stageHeight;
   const cardTransition = reduceMotion ? { duration: 0.15 } : CARD_MOTION;
 
   const handlePointerMove = (event) => {
@@ -219,7 +219,6 @@ export default function Hero() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 rounded-[40px] bg-[radial-gradient(rgba(19,26,5,0.2)_1px,transparent_1px)] opacity-35 [background-size:16px_16px]"
                 />
-
               </div>
 
               {/* Photo card in front. Rolls up to make room for the code card. */}
@@ -313,70 +312,68 @@ export default function Hero() {
                     codeOpen ? "pointer-events-auto" : "pointer-events-none"
                   }`}
                 >
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#c9f65a]/80 to-transparent"
-                      />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#c9f65a]/80 to-transparent"
+                  />
 
-                      <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-3.5 py-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#c9f65a] font-mono text-[8px] font-extrabold tracking-tight text-[#131a05]"
-                        >
-                          TS
+                  <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-3.5 py-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#c9f65a] font-mono text-[8px] font-extrabold tracking-tight text-[#131a05]"
+                    >
+                      TS
+                    </span>
+                    <span className="truncate font-mono text-[10px] font-medium tracking-wide text-[#d7dbd2]">
+                      {profile.codeCard.name}.config.ts
+                    </span>
+                    <button
+                      type="button"
+                      onClick={toggleCode}
+                      aria-label="Close code card"
+                      className="ml-auto grid h-6 w-6 cursor-pointer place-items-center rounded-full text-[#9aa397] transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      <X size={13} strokeWidth={2.4} aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <div className="flex">
+                    <div
+                      aria-hidden="true"
+                      className="select-none border-r border-white/[0.06] bg-white/[0.02] py-3 pl-2 pr-1.5 text-right font-mono text-[10px] leading-[1.8] text-[#55604f] sm:pl-2.5 sm:pr-2 sm:text-[11px]"
+                    >
+                      {Array.from({ length: lineCount }, (_, index) => (
+                        <div key={index}>{index + 1}</div>
+                      ))}
+                    </div>
+
+                    <pre className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-pre py-3 pl-2 pr-2 font-mono text-[10px] leading-[1.8] text-[#e9e8df] sm:pl-3 sm:pr-2.5 sm:text-[11px]">
+                      <code>
+                        <span className="text-[#7f8a78]">
+                          {profile.codeCard.comment}
                         </span>
-                        <span className="truncate font-mono text-[10px] font-medium tracking-wide text-[#d7dbd2]">
-                          {profile.codeCard.name}.config.ts
-                        </span>
-                        <button
-                          type="button"
-                          onClick={toggleCode}
-                          aria-label="Close code card"
-                          className="ml-auto grid h-6 w-6 cursor-pointer place-items-center rounded-full text-[#9aa397] transition-colors hover:bg-white/10 hover:text-white"
-                        >
-                          <X size={13} strokeWidth={2.4} aria-hidden="true" />
-                        </button>
-                      </div>
-
-                      <div className="flex">
-                        <div
-                          aria-hidden="true"
-                          className="select-none border-r border-white/[0.06] bg-white/[0.02] py-3 pl-2 pr-1.5 text-right font-mono text-[10px] leading-[1.8] text-[#55604f] sm:pl-2.5 sm:pr-2 sm:text-[11px]"
-                        >
-                          {Array.from({ length: lineCount }, (_, index) => (
-                            <div key={index}>{index + 1}</div>
-                          ))}
-                        </div>
-
-                        <pre className="no-scrollbar min-w-0 flex-1 overflow-x-auto whitespace-pre py-3 pl-2 pr-2 font-mono text-[10px] leading-[1.8] text-[#e9e8df] sm:pl-3 sm:pr-2.5 sm:text-[11px]">
-                          <code>
-                            <span className="text-[#7f8a78]">
-                              {profile.codeCard.comment}
-                            </span>
+                        {"\n"}
+                        <span className="text-[#ff9278]">const</span>{" "}
+                        <span className="text-[#c9f65a]">
+                          {profile.codeCard.name}
+                        </span>{" "}
+                        <span className="text-[#6f7a69]">=</span> {"{\n"}
+                        {codeLines.map((line) => (
+                          <span key={line.key}>
+                            {"  "}
+                            <span className="text-[#a9b3a2]">{line.key}</span>
+                            <span className="text-[#6f7a69]">:</span>{" "}
+                            <CodeValue value={line.value} />
+                            <span className="text-[#6f7a69]">,</span>
                             {"\n"}
-                            <span className="text-[#ff9278]">const</span>{" "}
-                            <span className="text-[#c9f65a]">
-                              {profile.codeCard.name}
-                            </span>{" "}
-                            <span className="text-[#6f7a69]">=</span> {"{\n"}
-                            {codeLines.map((line) => (
-                              <span key={line.key}>
-                                {"  "}
-                                <span className="text-[#a9b3a2]">
-                                  {line.key}
-                                </span>
-                                <span className="text-[#6f7a69]">:</span>{" "}
-                                <CodeValue value={line.value} />
-                                <span className="text-[#6f7a69]">,</span>
-                                {"\n"}
-                              </span>
-                            ))}
-                            <span className="text-[#6f7a69]">{"};"}</span>
-                            <span className="animate-blink ml-1 inline-block h-[1.05em] w-[0.5em] translate-y-[0.18em] bg-[#c9f65a]" />
-                          </code>
-                        </pre>
-                      </div>
-                  </motion.div>
+                          </span>
+                        ))}
+                        <span className="text-[#6f7a69]">{"};"}</span>
+                        <span className="animate-blink ml-1 inline-block h-[1.05em] w-[0.5em] translate-y-[0.18em] bg-[#c9f65a]" />
+                      </code>
+                    </pre>
+                  </div>
+                </motion.div>
               </div>
 
               {/* Hanging ribbon attached to the lime card. Toggles the code card. */}

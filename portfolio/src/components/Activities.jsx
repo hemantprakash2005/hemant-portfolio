@@ -1,8 +1,12 @@
 import { Briefcase, Users } from 'lucide-react';
 import { coCurricular, responsibilities } from '../data/portfolio';
 import Reveal from './Reveal';
+import { sortByTime } from '../utils/sortByTime';
 
 export default function Activities() {
+  const orderedResponsibilities = sortByTime(responsibilities);
+  const orderedCoCurricular = sortByTime(coCurricular);
+
   return (
     <section
       id="activities"
@@ -38,7 +42,7 @@ export default function Activities() {
             </Reveal>
 
             <ol className="mt-6 space-y-4">
-              {responsibilities.map((item, index) => (
+              {orderedResponsibilities.map((item, index) => (
                 <Reveal key={`${item.role}-${item.organisation}-${item.period}`} delay={index * 0.06}>
                   <li className="group rounded-[28px] border border-line bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-soft sm:p-7">
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-2">
@@ -85,12 +89,13 @@ export default function Activities() {
             </Reveal>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {coCurricular.map((item, index) => (
+              {orderedCoCurricular.map((item, index) => (
                 <Reveal
                   key={`${item.title}-${item.organisation}-${item.period}`}
                   delay={0.08 + index * 0.06}
                   className={
-                    coCurricular.length % 2 === 1 && index === coCurricular.length - 1
+                    orderedCoCurricular.length % 2 === 1 &&
+                    index === orderedCoCurricular.length - 1
                       ? 'sm:col-span-2'
                       : undefined
                   }

@@ -5,6 +5,7 @@ import { filters, projects } from '../data/portfolio';
 import ProjectCover from './ProjectCover';
 import ProjectModal from './ProjectModal';
 import Reveal from './Reveal';
+import { sortByTime } from '../utils/sortByTime';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -13,7 +14,8 @@ export default function Work() {
   const [selected, setSelected] = useState(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
-  const visible = filter === 'All' ? projects : projects.filter((project) => project.category === filter);
+  const orderedProjects = sortByTime(projects);
+  const visible = filter === 'All' ? orderedProjects : orderedProjects.filter((project) => project.category === filter);
 
   const projectYears = projects
     .map((project) => Number(project.year))

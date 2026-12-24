@@ -1,8 +1,11 @@
 import { GraduationCap, Sparkles } from 'lucide-react';
 import { achievements, education } from '../data/portfolio';
 import Reveal from './Reveal';
+import { sortByTime } from '../utils/sortByTime';
 
 export default function Education() {
+  const orderedEducation = sortByTime(education);
+
   return (
     <section id="education" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28 lg:py-36">
       <div
@@ -28,7 +31,7 @@ export default function Education() {
 
         <div className="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col gap-4 lg:col-span-8">
-            {education.map((item, index) => (
+            {orderedEducation.map((item, index) => (
               <Reveal key={`${item.degree}-${item.school}`} delay={index * 0.07}>
                 <article className="group rounded-[28px] border border-line bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-soft sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-4">
