@@ -10,7 +10,6 @@ import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Navbar from "./components/Navbar";
 import ScrollProgress from "./components/ScrollProgress";
-import Testimonials from "./components/Testimonials";
 import Toolkit from "./components/Toolkit";
 import Work from "./components/Work";
 
@@ -36,7 +35,6 @@ export default function App() {
         <Toolkit />
         <Education />
         <Activities />
-        <Testimonials />
         <Contact />
       </main>
 
