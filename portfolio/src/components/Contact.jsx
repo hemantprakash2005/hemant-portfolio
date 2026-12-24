@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Check, Copy, Send } from 'lucide-react';
-import { profile, projectTypes } from '../data/portfolio';
-import Reveal from './Reveal';
-import SocialIcon from './SocialIcon';
+import { useEffect, useState } from "react";
+import { Check, Copy, Send } from "lucide-react";
+import { profile, projectTypes } from "../data/portfolio";
+import Reveal from "./Reveal";
+import SocialIcon from "./SocialIcon";
 
 const initialForm = {
-  name: '',
-  email: '',
+  name: "",
+  email: "",
   type: projectTypes[0],
-  message: '',
+  message: "",
 };
 
 export default function Contact() {
@@ -40,18 +40,28 @@ export default function Contact() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const subject = encodeURIComponent(`Project inquiry from ${form.name.trim()}`);
+    const subject = encodeURIComponent(
+      `Project inquiry from ${form.name.trim()}`
+    );
     const body = encodeURIComponent(
       `Hello,\n\n${form.message.trim()}\n\n` +
-        `Project type: ${form.type}\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}\n`,
+        `Project type: ${
+          form.type
+        }\nName: ${form.name.trim()}\nEmail: ${form.email.trim()}\n`
     );
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28 lg:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <section
+      id="contact"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28 lg:py-32"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-accent/25 blur-[120px]" />
         <div className="absolute right-0 top-10 h-80 w-80 rounded-full bg-accent-2/10 blur-[110px]" />
       </div>
@@ -64,15 +74,16 @@ export default function Contact() {
               <p className="eyebrow">Contact</p>
               <h2 className="display-title mt-5 text-[clamp(3rem,6.4vw,6rem)]">
                 Have an idea? <br />
-                Let’s make it <span className="italic text-accent-2">real.</span>
+                Let’s make it{" "}
+                <span className="italic text-accent-2">real.</span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.08}>
               <p className="mt-7 max-w-lg text-[1.05rem] leading-relaxed text-muted">
-                Whether you have an internship opening, a project idea, or just want to connect,
-                send a message. I read every message myself and usually reply within two working
-                days.
+                Whether you have an internship opening, a project idea, or just
+                want to connect, send a message. I read every message myself and
+                usually reply within two working days.
               </p>
             </Reveal>
 
@@ -87,14 +98,16 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                  aria-label={
+                    copied ? "Email address copied" : "Copy email address"
+                  }
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-xs font-bold text-bg transition-colors duration-200 hover:bg-accent hover:text-accent-ink"
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
-                  {copied ? 'Copied!' : 'Copy'}
+                  {copied ? "Copied!" : "Copy"}
                 </button>
                 <span className="sr-only" role="status" aria-live="polite">
-                  {copied ? 'Email address copied to clipboard.' : ''}
+                  {copied ? "Email address copied to clipboard." : ""}
                 </span>
               </div>
             </Reveal>
@@ -105,13 +118,13 @@ export default function Contact() {
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {profile.socials.map((social) => {
-                  const external = social.url.startsWith('http');
+                  const external = social.url.startsWith("http");
                   return (
                     <a
                       key={social.label}
                       href={social.url}
-                      target={external ? '_blank' : undefined}
-                      rel={external ? 'noreferrer noopener' : undefined}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noreferrer noopener" : undefined}
                       aria-label={social.label}
                       title={social.label}
                       className="icon-btn"
@@ -127,9 +140,12 @@ export default function Contact() {
               <div className="flex max-w-md items-start gap-3.5 rounded-2xl border border-line bg-surface/70 p-4">
                 <span className="pulse-dot mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-accent-2" />
                 <div>
-                  <p className="text-sm font-extrabold">{profile.availability}</p>
+                  <p className="text-sm font-extrabold">
+                    {profile.availability}
+                  </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted">
-                    {profile.availabilityNote} · {profile.location} · {profile.timezone}
+                    {profile.availabilityNote} · {profile.location} ·{" "}
+                    {profile.timezone}
                   </p>
                 </div>
               </div>
@@ -153,7 +169,10 @@ export default function Contact() {
 
               <div className="mt-7 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="mb-2 block text-sm font-bold">
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block text-sm font-bold"
+                  >
                     Your name
                   </label>
                   <input
@@ -169,7 +188,10 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="mb-2 block text-sm font-bold">
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-sm font-bold"
+                  >
                     Email address
                   </label>
                   <input
@@ -187,7 +209,10 @@ export default function Contact() {
               </div>
 
               <div className="mt-5">
-                <label htmlFor="contact-type" className="mb-2 block text-sm font-bold">
+                <label
+                  htmlFor="contact-type"
+                  className="mb-2 block text-sm font-bold"
+                >
                   What is this about?
                 </label>
                 <select
@@ -210,7 +235,10 @@ export default function Contact() {
               </div>
 
               <div className="mt-5">
-                <label htmlFor="contact-message" className="mb-2 block text-sm font-bold">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm font-bold"
+                >
                   Tell me about it
                 </label>
                 <textarea
@@ -229,20 +257,6 @@ export default function Contact() {
                 Send message
                 <Send size={16} strokeWidth={2} />
               </button>
-
-              <p className="mt-3 text-center text-xs leading-relaxed text-muted">
-                This opens your email app with the message ready to send. Nothing is stored on this
-                site.
-              </p>
-
-              <div role="status" aria-live="polite">
-                {sent && (
-                  <p className="mt-4 rounded-xl border border-line bg-bg/60 px-4 py-3 text-sm leading-relaxed text-ink">
-                    Your email app should open now. If it does not, copy{' '}
-                    <span className="font-bold">{profile.email}</span> and write to me directly.
-                  </p>
-                )}
-              </div>
             </form>
           </Reveal>
         </div>
