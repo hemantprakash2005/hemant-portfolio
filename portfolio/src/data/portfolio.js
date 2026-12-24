@@ -191,9 +191,12 @@ export const services = [
 // `image` is a real screenshot. Put the file in `public/covers/` and write its
 // path here, starting with a slash. Example: "/covers/helio-track.png".
 // Leave it as "" to hide the screenshot.
+// `visible` decides if the project shows on the website. Set it to false to
+// hide the project from the grid, filters, counts, and year range.
 // `link` is optional. Leave it as "" to hide the "Visit project" link.
 export const projects = [
   {
+    visible: true,
     id: "helio-track", // must be unique, short, and have no spaces
     title: "HelioTrack: Solar Panel Tracker",
     category: ["Web App", "Hardware Automation"],
@@ -222,6 +225,7 @@ export const projects = [
     link: "https://github.com/DiwakarSingh16/3D-Helio-Track",
   },
   {
+    visible: true,
     id: "studysync",
     title: "StudySync",
     category: ["Web App"],
@@ -252,6 +256,7 @@ export const projects = [
     link: "",
   },
   {
+    visible: true,
     id: "campus-fest",
     title: "Campus Fest Website",
     category: ["Website"],
@@ -282,6 +287,7 @@ export const projects = [
     link: "",
   },
   {
+    visible: true,
     id: "taskflow",
     title: "TaskFlow",
     category: ["Open Source"],

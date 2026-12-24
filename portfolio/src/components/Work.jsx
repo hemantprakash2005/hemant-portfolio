@@ -14,17 +14,18 @@ export default function Work() {
   const [selected, setSelected] = useState(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
-  const orderedProjects = sortByTime(projects);
+  const publishedProjects = projects.filter((project) => project.visible !== false);
+  const orderedProjects = sortByTime(publishedProjects);
   const filters = [
     'All',
     ...new Set(orderedProjects.flatMap((project) => toCategories(project.category))),
   ];
-  const visible =
+  const shownProjects =
     filter === 'All'
       ? orderedProjects
       : orderedProjects.filter((project) => toCategories(project.category).includes(filter));
 
-  const projectYears = projects
+  const projectYears = publishedProjects
     .map((project) => Number(project.year))
     .filter((year) => Number.isFinite(year));
   const yearRange = projectYears.length
@@ -47,7 +48,7 @@ export default function Work() {
               clean code. Open a case study to see how it came together.
             </p>
             <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              {String(projects.length).padStart(2, '0')} projects
+              {String(publishedProjects.length).padStart(2, '0')} projects
               {yearRange ? ` · ${yearRange}` : ''}
             </p>
           </Reveal>
@@ -82,13 +83,13 @@ export default function Work() {
             })}
           </div>
           <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:block">
-            Showing {String(visible.length).padStart(2, '0')} of {String(projects.length).padStart(2, '0')}
+            Showing {String(shownProjects.length).padStart(2, '0')} of {String(publishedProjects.length).padStart(2, '0')}
           </span>
         </Reveal>
 
         <motion.div layout className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
           <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project, index) => {
+            {shownProjects.map((project, index) => {
               const categories = toCategories(project.category);
               return (
               <motion.article
