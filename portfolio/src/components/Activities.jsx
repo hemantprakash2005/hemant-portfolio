@@ -1,4 +1,4 @@
-import { Briefcase, Sparkles, Users } from 'lucide-react';
+import { Briefcase, Users } from 'lucide-react';
 import { coCurricular, responsibilities } from '../data/portfolio';
 import Reveal from './Reveal';
 
@@ -84,34 +84,44 @@ export default function Activities() {
               <h3 className="text-lg font-extrabold tracking-tight">Co-curricular activities</h3>
             </Reveal>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {coCurricular.map((item, index) => (
                 <Reveal
                   key={`${item.title}-${item.organisation}-${item.period}`}
                   delay={0.08 + index * 0.06}
+                  className={
+                    coCurricular.length % 2 === 1 && index === coCurricular.length - 1
+                      ? 'sm:col-span-2'
+                      : undefined
+                  }
                 >
-                  <article className="group h-full rounded-[28px] border border-line bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-soft sm:p-7">
-                    <div className="flex items-start justify-between gap-3">
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-2">
+                  <article className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface/70 p-4 transition-[border-color,transform,box-shadow,background-color] duration-500 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-surface hover:shadow-soft sm:p-5">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-0.5 bg-accent-2 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    />
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-accent-2">
                         {item.period}
                       </p>
-                      <Sparkles
+                      <span
                         aria-hidden="true"
-                        size={16}
-                        className="shrink-0 text-accent-2 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                      />
+                        className="font-mono text-[10px] font-medium text-muted/60"
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
                     </div>
-                    <h4 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">
+                    <h4 className="mt-2.5 text-[0.98rem] font-bold leading-snug tracking-tight">
                       {item.title}
                     </h4>
-                    <p className="mt-1.5 text-sm font-semibold text-ink">
+                    <p className="mt-1 text-xs font-semibold text-ink">
                       {item.organisation}
                       {item.location ? (
                         <span className="font-normal text-muted"> · {item.location}</span>
                       ) : null}
                     </p>
                     {item.summary ? (
-                      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
+                      <p className="mt-2 text-[0.82rem] leading-relaxed text-muted">
                         {item.summary}
                       </p>
                     ) : null}

@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -10,6 +10,10 @@ import {
 import { profile } from "../data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1];
+// Gap between the rolled-up portrait and the code card below it.
+const CARD_GAP = 10;
+// Same motion for opening and closing.
+const CARD_MOTION = { duration: 0.6, ease: EASE };
 
 const headlineLine = {
   hidden: { y: "112%" },
@@ -42,9 +46,30 @@ function CodeValue({ value }) {
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const stageRef = useRef(null);
+  const codeCardRef = useRef(null);
   const [imageFailed, setImageFailed] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
+  const [stageHeight, setStageHeight] = useState(0);
+  const [codeHeight, setCodeHeight] = useState(0);
   const reduceMotion = useReducedMotion();
+
+  // Measure the stage and the code card, so the portrait stops exactly
+  // where the code card begins.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const card = codeCardRef.current;
+    if (!stage || !card) return undefined;
+    const measure = () => {
+      setStageHeight(stage.offsetHeight);
+      setCodeHeight(card.offsetHeight);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   const heroLabel = profile.heroHeadline.lines
     .flat()
@@ -56,6 +81,13 @@ export default function Hero() {
   const toggleCode = () => setCodeOpen((value) => !value);
   const codeLines = profile.codeCard.lines;
   const lineCount = codeLines.length + 3;
+  const portraitHeight =
+    stageHeight === 0
+      ? "100%"
+      : codeOpen
+        ? Math.max(stageHeight - codeHeight - CARD_GAP, 0)
+        : stageHeight;
+  const cardTransition = reduceMotion ? { duration: 0.15 } : CARD_MOTION;
 
   const handlePointerMove = (event) => {
     if (event.pointerType === "touch") return;
@@ -175,7 +207,7 @@ export default function Hero() {
             {...fadeUp(0.5)}
           >
             {/* Stage keeps its size, so neither the page nor the text shifts */}
-            <div className="relative aspect-[4/5]">
+            <div ref={stageRef} className="relative aspect-[4/5]">
               {/* Lime card behind the photo. Holds the ribbon and frames the code card. */}
               <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-[40px] bg-accent">
                 {/* Soft highlight and dot texture on the lime card */}
@@ -188,56 +220,31 @@ export default function Hero() {
                   className="pointer-events-none absolute inset-0 rounded-[40px] bg-[radial-gradient(rgba(19,26,5,0.2)_1px,transparent_1px)] opacity-35 [background-size:16px_16px]"
                 />
 
-                {/* Hanging ribbon attached to the lime card. Toggles the code card. */}
-                <motion.button
-                  type="button"
-                  onClick={toggleCode}
-                  aria-expanded={codeOpen}
-                  aria-controls="hero-code"
-                  aria-label={codeOpen ? "Hide code card" : "Show code card"}
-                  animate={{ y: codeOpen ? 5 : 0 }}
-                  transition={{ type: "spring", stiffness: 260, damping: 13 }}
-                  className="ribbon-trigger absolute right-5 top-full z-30 -mt-px h-[104px] w-[42px] cursor-pointer drop-shadow-[0_14px_16px_rgba(0,0,0,0.22)] sm:right-7 sm:h-[112px] sm:w-[46px]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="ribbon-wave ribbon-tail flex h-full w-full items-start justify-center bg-accent pt-2.5 text-accent-ink"
-                  >
-                    <span className="whitespace-nowrap font-mono text-[9px] font-bold uppercase leading-none tracking-[0.12em] [writing-mode:vertical-rl]">
-                      CLICK HERE
-                    </span>
-                  </span>
-                  <ChevronDown
-                    size={13}
-                    strokeWidth={3}
-                    aria-hidden="true"
-                    className={`absolute bottom-2 left-1/2 z-10 -translate-x-1/2 transition-transform duration-300 ${
-                      codeOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </motion.button>
               </div>
 
-              {/* Photo card in front. Stays in place; the code card pulls down over it. */}
+              {/* Photo card in front. Rolls up to make room for the code card. */}
               <motion.button
                 type="button"
                 onClick={toggleCode}
                 aria-expanded={codeOpen}
                 aria-controls="hero-code"
                 aria-label={codeOpen ? "Hide code card" : "Show code card"}
-                className="group absolute inset-0 z-20 block w-full cursor-pointer overflow-hidden rounded-[40px] border border-ink/10 bg-surface text-left shadow-[0_30px_60px_-28px_rgba(0,0,0,0.55)]"
+                className="group absolute left-0 right-0 top-0 z-20 block w-full cursor-pointer overflow-hidden rounded-[40px] border border-ink/10 bg-surface text-left shadow-[0_30px_60px_-28px_rgba(0,0,0,0.55)] will-change-[height]"
+                initial={false}
+                animate={{ height: portraitHeight }}
+                transition={cardTransition}
               >
                 <motion.span
                   className="block h-full w-full will-change-transform"
-                  animate={{ scale: codeOpen ? 1.06 : 1 }}
-                  whileHover={{ scale: codeOpen ? 1.06 : 1.03 }}
+                  animate={{ scale: 1 }}
+                  whileHover={{ scale: codeOpen ? 1 : 1.03 }}
                   transition={{ duration: 0.6, ease: EASE }}
                 >
                   {hasPhoto ? (
                     <img
                       src={profile.photo}
                       alt={profile.photoAlt || `Portrait of ${profile.name}`}
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full scale-[1.02] object-cover object-[50%_28%] saturate-[1.04] contrast-[1.02]"
                       loading="eager"
                       decoding="async"
                       onError={() => setImageFailed(true)}
@@ -291,34 +298,21 @@ export default function Hero() {
 
               {/* Clip layer for the code card, aligned with the lime card */}
               <div className="pointer-events-none absolute inset-0 z-30 translate-x-2 translate-y-2 overflow-hidden rounded-[40px]">
-                <AnimatePresence>
-                  {codeOpen && (
-                    <motion.div
-                      key="hero-code"
-                      id="hero-code"
-                      initial={{
-                        y: reduceMotion ? 0 : "-112%",
-                        opacity: reduceMotion ? 0 : 1,
-                      }}
-                      animate={{
-                        y: 0,
-                        opacity: 1,
-                        transition: reduceMotion
-                          ? { duration: 0.2 }
-                          : {
-                              type: "spring",
-                              stiffness: 230,
-                              damping: 24,
-                              mass: 0.9,
-                            },
-                      }}
-                      exit={{
-                        y: reduceMotion ? 0 : "-112%",
-                        opacity: reduceMotion ? 0 : 1,
-                        transition: { duration: 0.32, ease: "easeIn" },
-                      }}
-                      className="pointer-events-auto absolute inset-x-2 bottom-2 overflow-hidden rounded-[22px] border border-white/10 bg-[#0f130d] shadow-[0_26px_60px_-22px_rgba(0,0,0,0.72)]"
-                    >
+                <motion.div
+                  ref={codeCardRef}
+                  id="hero-code"
+                  aria-hidden={!codeOpen}
+                  inert={!codeOpen}
+                  initial={false}
+                  animate={{
+                    y: reduceMotion ? "0%" : codeOpen ? "0%" : "105%",
+                    opacity: codeOpen ? 1 : 0,
+                  }}
+                  transition={cardTransition}
+                  className={`absolute inset-x-2 bottom-2 overflow-hidden rounded-[22px] border border-white/10 bg-[#0f130d] shadow-[0_26px_60px_-22px_rgba(0,0,0,0.72)] ${
+                    codeOpen ? "pointer-events-auto" : "pointer-events-none"
+                  }`}
+                >
                       <span
                         aria-hidden="true"
                         className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#c9f65a]/80 to-transparent"
@@ -382,10 +376,37 @@ export default function Hero() {
                           </code>
                         </pre>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                  </motion.div>
               </div>
+
+              {/* Hanging ribbon attached to the lime card. Toggles the code card. */}
+              <motion.button
+                type="button"
+                onClick={toggleCode}
+                aria-expanded={codeOpen}
+                aria-controls="hero-code"
+                aria-label={codeOpen ? "Hide code card" : "Show code card"}
+                animate={{ y: codeOpen ? 5 : 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 13 }}
+                className="ribbon-trigger absolute right-[18px] top-full z-40 h-[104px] w-[42px] cursor-pointer translate-x-2 translate-y-2 drop-shadow-[0_14px_16px_rgba(0,0,0,0.22)] sm:right-[26px] sm:h-[112px] sm:w-[46px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="ribbon-wave ribbon-tail flex h-full w-full items-start justify-center bg-accent pt-2.5 text-accent-ink"
+                >
+                  <span className="whitespace-nowrap font-mono text-[9px] font-bold uppercase leading-none tracking-[0.12em] [writing-mode:vertical-rl]">
+                    CLICK HERE
+                  </span>
+                </span>
+                <ChevronDown
+                  size={13}
+                  strokeWidth={3}
+                  aria-hidden="true"
+                  className={`absolute bottom-2 left-1/2 z-10 -translate-x-1/2 transition-transform duration-300 ${
+                    codeOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </motion.button>
 
               {/* Rotating "open to internships" seal */}
               <div className="absolute -left-4 -top-7 z-40 grid h-[88px] w-[88px] place-items-center rounded-full border border-line bg-surface shadow-soft sm:-left-6 sm:h-[104px] sm:w-[104px]">

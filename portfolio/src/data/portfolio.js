@@ -1,3 +1,5 @@
+import hpProfessionalImage from "./HPprofessionalImage2.png";
+
 // ════════════════════════════════════════════════════════════════════════
 //  PORTFOLIO DATA — EDIT THIS FILE
 // ════════════════════════════════════════════════════════════════════════
@@ -23,10 +25,10 @@ export const profile = {
   name: "Hemant Prakash",
   // One or two letters for the round logo.
   initials: "HP",
-  // Your photo in the hero section. Put the file in the `public` folder
+  // photo in the hero section. Put the file in the `public` folder
   // and write its path here, starting with a slash. Example: "/portrait.jpg".
-  // If the file is missing, the hero shows your initials instead.
-  photo: "/portrait.jpg",
+  // If the file is missing, the hero shows initials instead.
+  photo: hpProfessionalImage,
   // Short description of the photo for screen readers.
   photoAlt: "Portrait of Hemant Prakash",
   //main line.
@@ -117,7 +119,7 @@ export const navLinks = [
 export const marqueeItems = [
   "C++",
   "Python",
-  "JavaScript",
+  "Java",
   "React",
   "Data structures",
   "Problem solving",
@@ -310,7 +312,7 @@ export const projects = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 6. EDUCATION — your degrees, schools, scores, and subjects
+// 6. EDUCATION — degrees, schools, scores, and subjects
 // ────────────────────────────────────────────────────────────────────────
 // Newest course first. Copy one block to add another degree or diploma.
 // `coursework` is a list of subjects. Add or remove items freely.
@@ -356,18 +358,20 @@ export const responsibilities = [
     role: "Co-Technical Secretary",
     organisation: "Computer Society of India (CSI) - CUJ Chapter",
     location: "Ranchi, JH, India",
-    summary: "Led technical activities for the student chapter and coordinated events.",
+    summary:
+      "Led technical activities for the student chapter and coordinated events.",
     highlights: [
       "Organised a two-day national seminar on Cyber Security in the Age of AI and ML",
       "Coordinated technical workshops and sessions for members",
     ],
   },
   {
-    period: "October 2024 — Present",
-    role: "Member",
-    organisation: "Computer Society of India (CSI) - CUJ Chapter",
+    period: "February 2026 — Present",
+    role: "Treasurer",
+    organisation: "CodeCrafters Programming Club, CUJ",
     location: "Ranchi, JH, India",
-    summary: "Active member of the student chapter and participant in its events.",
+    summary:
+      "Maintained the club's budget, managed funds for events, and ensured financial transparency.",
     highlights: [],
   },
 ];
@@ -379,21 +383,24 @@ export const coCurricular = [
     title: "Runner-up, HackQubit-2026",
     organisation: "RVS College of Engineering & Technology, Jamshedpur",
     location: "JH",
-    summary: "Secured 2nd place in a 24-hour hackathon with a working team demo.",
+    summary:
+      "Secured 2nd place in a 24-hour hackathon with a working team demo.",
+  },
+  {
+    period: "2025",
+    title: "Session on GitHub",
+    organisation: "CodeCrafters Programming Club, CUJ",
+    location: "Central University of Jharkhand, Ranchi",
+    summary:
+      "Conducted a session on GitHub for club members, covering version control and collaboration.",
   },
   {
     period: "2025",
     title: "Workshop on Data Analytics & Machine Learning",
     organisation: "IIT Kharagpur",
     location: "",
-    summary: "Attended a hands-on workshop on data analytics and machine learning.",
-  },
-  {
-    period: "2024 — Present",
-    title: "Campus hackathons and coding events",
-    organisation: "Central University of Jharkhand",
-    location: "",
-    summary: "Participated in hackathons, coding contests, and club sessions.",
+    summary:
+      "Attended a hands-on workshop on data analytics and machine learning.",
   },
   {
     period: "2023",
@@ -401,6 +408,14 @@ export const coCurricular = [
     organisation: "AAM Childrens Academy, Katihar",
     location: "BR",
     summary: "Ranked 2nd in the school in the CBSE board examination.",
+  },
+  {
+    period: "2015-2021",
+    title: "Rajgya Purushkar Scout",
+    organisation: "Bharat Scouts and Guides, Katihar HQ",
+    location: "BR",
+    summary:
+      "Attened various scout camps and activities, earning the Rajgya Purushkar award.",
   },
 ];
 
@@ -419,26 +434,6 @@ export const achievements = [
 // hackathons, volunteering, or class projects as experience.
 // Newest item first. Three or four items work best.
 export const experience = [
-  {
-    period: "October 2024 — Present",
-    role: "Member",
-    company: "Computer Society of India (CSI) - CUJ Chapter",
-    location: "On-site",
-    type: "Activity",
-    summary: "Been a member and Co-technical Secretary of the society",
-    highlights: [
-      "Co-Technical Secretary : October 2024 - December 2025",
-      "Organised a national-level seminar: Two-day National Seminar on Cyber Security in the Age of AI and ML",
-    ],
-    tech: [
-      "React",
-      "JavaScript",
-      "Tailwind CSS",
-      "Git-GitHub",
-      "FastAPI",
-      "Python",
-    ],
-  },
   {
     period: "May 2026 — July 2026",
     role: "Summer Research Intern",
@@ -577,40 +572,7 @@ export const exploring = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 9. TESTIMONIALS — optional kind words from teammates, mentors, or teachers
-// ────────────────────────────────────────────────────────────────────────
-// Only use real quotes, and ask the person before you publish their name.
-// No quotes yet? You can delete this list, or keep this section hidden
-// until you have one. See docs/CONTENT.md for how to hide it.
-export const testimonials = [
-  {
-    quote:
-      "We worked together on a 24-hour hackathon. They kept the team organised, solved the trickiest bugs, and made sure we submitted a working demo on time.",
-    name: "Teammate Name",
-    title: "Hackathon teammate",
-    company: "College hackathon",
-    initials: "TN",
-  },
-  {
-    quote:
-      "They pick up new tools quickly and always ask the right questions. For our class project, they built a clean front end and explained the code to the whole team.",
-    name: "Project Partner Name",
-    title: "Class project partner",
-    company: "Web Technologies course",
-    initials: "PP",
-  },
-  {
-    quote:
-      "Their curiosity stands out. They are not afraid to try a new approach and keep improving until it works.",
-    name: "Mentor Name",
-    title: "Project guide",
-    company: "Your College",
-    initials: "MN",
-  },
-];
-
-// ────────────────────────────────────────────────────────────────────────
-// 10. CONTACT FORM — choices in the "What is this about?" dropdown
+// 9. CONTACT FORM — choices in the "What is this about?" dropdown
 // ────────────────────────────────────────────────────────────────────────
 // The form opens the visitor's email app. It does not send data by itself.
 export const projectTypes = [
