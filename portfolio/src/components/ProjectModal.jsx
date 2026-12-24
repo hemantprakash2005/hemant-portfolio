@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, X } from 'lucide-react';
-import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
-import ProjectCover from './ProjectCover';
+import { useCallback, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, X } from "lucide-react";
+import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
+import ProjectCover from "./ProjectCover";
 
 const EASE = [0.22, 1, 0.36, 1];
 const FOCUSABLE =
@@ -19,17 +19,17 @@ export default function ProjectModal({ project, onClose }) {
   const handleKeyDown = useCallback(
     (event) => {
       if (!open) return;
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         onClose();
         return;
       }
-      if (event.key !== 'Tab') return;
+      if (event.key !== "Tab") return;
 
       // Keep keyboard focus inside the dialog while it is open.
       const panel = panelRef.current;
       if (!panel) return;
       const items = Array.from(panel.querySelectorAll(FOCUSABLE)).filter(
-        (item) => item.offsetParent !== null,
+        (item) => item.offsetParent !== null
       );
       if (items.length === 0) return;
       const first = items[0];
@@ -43,19 +43,20 @@ export default function ProjectModal({ project, onClose }) {
         first.focus();
       }
     },
-    [open, onClose],
+    [open, onClose]
   );
 
   useEffect(() => {
     if (!open) return undefined;
     previousFocus.current = document.activeElement;
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
     const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 40);
 
     return () => {
       window.clearTimeout(focusTimer);
-      window.removeEventListener('keydown', handleKeyDown);
-      if (previousFocus.current instanceof HTMLElement) previousFocus.current.focus();
+      window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus.current instanceof HTMLElement)
+        previousFocus.current.focus();
     };
   }, [open, handleKeyDown]);
 
@@ -122,23 +123,39 @@ export default function ProjectModal({ project, onClose }) {
               >
                 {project.title}
               </h2>
-              <p className="mt-3 text-lg leading-relaxed text-muted">{project.tagline}</p>
+              <p className="mt-3 text-lg leading-relaxed text-muted">
+                {project.tagline}
+              </p>
               {project.summary ? (
-                <p className="mt-4 leading-relaxed text-ink/80">{project.summary}</p>
+                <p className="mt-4 leading-relaxed text-ink/80">
+                  {project.summary}
+                </p>
               ) : null}
 
               <dl className="mt-7 grid gap-4 rounded-2xl border border-line bg-bg/55 p-4 sm:grid-cols-3 sm:p-5">
                 <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Role</dt>
-                  <dd className="mt-1.5 text-sm font-semibold leading-snug">{project.role}</dd>
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                    Role
+                  </dt>
+                  <dd className="mt-1.5 text-sm font-semibold leading-snug">
+                    {project.role}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Timeline</dt>
-                  <dd className="mt-1.5 text-sm font-semibold leading-snug">{project.timeline}</dd>
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                    Timeline
+                  </dt>
+                  <dd className="mt-1.5 text-sm font-semibold leading-snug">
+                    {project.timeline}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Team</dt>
-                  <dd className="mt-1.5 text-sm font-semibold leading-snug">{project.team}</dd>
+                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                    Team
+                  </dt>
+                  <dd className="mt-1.5 text-sm font-semibold leading-snug">
+                    {project.team}
+                  </dd>
                 </div>
               </dl>
 
@@ -147,13 +164,17 @@ export default function ProjectModal({ project, onClose }) {
                   <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
                     01 — The challenge
                   </h3>
-                  <p className="mt-2.5 leading-relaxed text-ink/85">{project.challenge}</p>
+                  <p className="mt-2.5 leading-relaxed text-ink/85">
+                    {project.challenge}
+                  </p>
                 </div>
                 <div>
                   <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
                     02 — The approach
                   </h3>
-                  <p className="mt-2.5 leading-relaxed text-ink/85">{project.approach}</p>
+                  <p className="mt-2.5 leading-relaxed text-ink/85">
+                    {project.approach}
+                  </p>
                 </div>
               </div>
 
@@ -170,7 +191,9 @@ export default function ProjectModal({ project, onClose }) {
                       <p className="font-display text-[2.1rem] leading-none tracking-[-0.02em]">
                         {result.value}
                       </p>
-                      <p className="mt-2 text-xs leading-snug text-muted">{result.label}</p>
+                      <p className="mt-2 text-xs leading-snug text-muted">
+                        {result.label}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -191,12 +214,24 @@ export default function ProjectModal({ project, onClose }) {
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7">
                 <p className="max-w-xs font-display text-2xl leading-tight">
-                  Have an idea like this?
+                  Want details about this project?
                 </p>
-                <a href="#contact" onClick={onClose} className="btn-primary">
-                  Let’s talk
-                  <ArrowUpRight size={17} strokeWidth={2.2} />
-                </a>
+                {project.link ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="btn-primary"
+                  >
+                    View repository
+                    <ArrowUpRight size={17} strokeWidth={2.2} />
+                  </a>
+                ) : (
+                  <a href="#contact" onClick={onClose} className="btn-primary">
+                    Let’s talk
+                    <ArrowUpRight size={17} strokeWidth={2.2} />
+                  </a>
+                )}
               </div>
             </div>
           </motion.div>
