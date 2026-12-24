@@ -91,6 +91,7 @@ export default function Work() {
           <AnimatePresence mode="popLayout" initial={false}>
             {shownProjects.map((project, index) => {
               const categories = toCategories(project.category);
+              const tech = Array.isArray(project.tech) ? project.tech.filter(Boolean) : [];
               return (
               <motion.article
                 key={project.id}
@@ -148,20 +149,26 @@ export default function Work() {
                       <h3 className="font-display text-[2rem] leading-none tracking-[-0.02em] sm:text-[2.35rem]">
                         {project.title}
                       </h3>
-                      <span className="mt-1 shrink-0 font-mono text-[10px] tracking-[0.12em] text-muted">
-                        {project.year}
-                      </span>
+                      {project.year ? (
+                        <span className="mt-1 shrink-0 font-mono text-[10px] tracking-[0.12em] text-muted">
+                          {project.year}
+                        </span>
+                      ) : null}
                     </div>
-                    <p className="mt-2.5 text-[0.97rem] leading-relaxed text-muted">{project.tagline}</p>
+                    {project.tagline ? (
+                      <p className="mt-2.5 text-[0.97rem] leading-relaxed text-muted">{project.tagline}</p>
+                    ) : null}
 
                     <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.slice(0, 3).map((item) => (
-                          <span key={item} className="tag">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
+                      {tech.length ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {tech.slice(0, 3).map((item) => (
+                            <span key={item} className="tag">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
                       <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink transition-colors group-hover:text-accent-2">
                         View case study
                         <ArrowRight

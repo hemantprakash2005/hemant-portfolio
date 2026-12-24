@@ -1,5 +1,7 @@
 import hpProfessionalImage from "../assets/HPprofessionalImage2.png";
 import HelioTrackCoverImage from "../assets/HelioTrack/CoverImage.png";
+import GeoLensCoverImage from "../assets/GeoLens/CoverImage.png";
+import WhatsAppAutomationCoverImage from "../assets/WhatsAppMessageAutomation/CoverImage.png";
 
 // ════════════════════════════════════════════════════════════════════════
 //  PORTFOLIO DATA — EDIT THIS FILE
@@ -195,6 +197,7 @@ export const services = [
 // `visible` decides if the project shows on the website. Set it to false to
 // hide the project from the grid, filters, counts, and year range.
 // `link` is optional. Leave it as "" to hide the "Visit project" link.
+// `deployedLink` is optional. Put the live website URL here, or leave it as "" to hide it.
 
 export const projects = [
   {
@@ -208,7 +211,7 @@ export const projects = [
       "A solar tracking system that optimizes energy capture using a ESP-32 along with web interface for analysis.",
     summary:
       "An interactive 3D tracker with an animated daylight cycle, component labels, sensor gauges, and telemetry history. The tracker uses a ESP-32 microcontroller to adjust the panel's angle based on sunlight intensity, and the web interface displays real-time data and historical trends.",
-    role: "Hardware",
+    role: "Hardware Integration",
     timeline: "3 weeks",
     team: "Team of 2",
     tech: ["React", "Tailwind CSS", "AurdinoIDE", "ESP-32", "3D modeling"],
@@ -232,13 +235,14 @@ export const projects = [
       },
     ],
     link: "https://github.com/DiwakarSingh16/3D-Helio-Track",
+    deployedLink: "jfjhkjdhkhd.com",
   },
   {
     visible: true,
     id: "geolens",
     title: "GeoLens: Geospatial Dataset Search",
     category: ["Web App"],
-    image: "",
+    image: GeoLensCoverImage,
     year: "2026",
     tagline:
       "A system to search geospatial datasets using semantic search and LLMs from various geosatial dataset repositories.",
@@ -271,13 +275,14 @@ export const projects = [
       },
     ],
     link: "https://github.com/hemantprakash2005/GeoLens",
+    deployedLink: "",
   },
   {
     visible: true,
     id: "whatsApp-birthday-automation",
     title: "WhatsApp Birthday Messaging Automation",
     category: ["Automation"],
-    image: "",
+    image: WhatsAppAutomationCoverImage,
     year: "2025",
     tagline:
       "An automated assistant that sends customized birthday wishes to contacts via WhatsApp Desktop or WhatsAppWeb on their special day.",
@@ -306,34 +311,7 @@ export const projects = [
       },
     ],
     link: "https://github.com/hemantprakash2005/whatsApp_messengerBot",
-  },
-  {
-    visible: true,
-    id: "taskflow",
-    title: "TaskFlow",
-    category: ["Open Source"],
-    image: "",
-    year: "2024",
-    tagline: "A simple kanban board for student project teams.",
-    summary:
-      "A small, keyboard-friendly task board I built to learn how drag-and-drop and local storage work. It is open source and still getting small improvements each semester.",
-    role: "Creator & maintainer",
-    timeline: "Ongoing",
-    team: "Open-source contributors",
-    tech: ["JavaScript", "React", "Vite", "localStorage"],
-    challenge:
-      "Group projects often get planned in long chat threads, so it is hard to see who is doing what. Existing tools felt heavy for a two-week class assignment.",
-    approach:
-      "I kept the board small: three columns, short cards, labels for subjects or deadlines, and a command menu for quick actions. Everything saves in the browser first, so it works offline during class.",
-    results: [
-      { value: "3 columns", label: "Backlog, in progress, and done" },
-      { value: "Keyboard-first", label: "Quick actions from the command menu" },
-      {
-        value: "Open source",
-        label: "Code and setup notes are public on GitHub",
-      },
-    ],
-    link: "https://github.com/",
+    deployedLink: "",
   },
 ];
 

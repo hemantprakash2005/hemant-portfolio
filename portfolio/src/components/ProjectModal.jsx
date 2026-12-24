@@ -14,6 +14,17 @@ export default function ProjectModal({ project, onClose }) {
   const previousFocus = useRef(null);
   const open = Boolean(project);
 
+  const repositoryLink = project?.link || "";
+  const deployedLink = project?.deployedLink || "";
+  const visitLink = deployedLink || repositoryLink;
+  const tech = Array.isArray(project?.tech) ? project.tech.filter(Boolean) : [];
+  const results = Array.isArray(project?.results) ? project.results : [];
+  const meta = [
+    { label: "Role", value: project?.role },
+    { label: "Timeline", value: project?.timeline },
+    { label: "Team", value: project?.team },
+  ].filter((item) => item.value);
+
   useLockBodyScroll(open);
 
   const handleKeyDown = useCallback(
@@ -120,10 +131,10 @@ export default function ProjectModal({ project, onClose }) {
                     {category}
                   </span>
                 ))}
-                <span className="tag">{project.year}</span>
-                {project.link ? (
+                {project.year ? <span className="tag">{project.year}</span> : null}
+                {visitLink ? (
                   <a
-                    href={project.link}
+                    href={visitLink}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent-2"
@@ -140,109 +151,129 @@ export default function ProjectModal({ project, onClose }) {
               >
                 {project.title}
               </h2>
-              <p className="mt-3 text-lg leading-relaxed text-muted">
-                {project.tagline}
-              </p>
+              {project.tagline ? (
+                <p className="mt-3 text-lg leading-relaxed text-muted">
+                  {project.tagline}
+                </p>
+              ) : null}
               {project.summary ? (
                 <p className="mt-4 leading-relaxed text-ink/80">
                   {project.summary}
                 </p>
               ) : null}
 
-              <dl className="mt-7 grid gap-4 rounded-2xl border border-line bg-bg/55 p-4 sm:grid-cols-3 sm:p-5">
-                <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                    Role
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-semibold leading-snug">
-                    {project.role}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                    Timeline
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-semibold leading-snug">
-                    {project.timeline}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
-                    Team
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-semibold leading-snug">
-                    {project.team}
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 space-y-7">
-                <div>
-                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                    01 — The challenge
-                  </h3>
-                  <p className="mt-2.5 leading-relaxed text-ink/85">
-                    {project.challenge}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                    02 — The approach
-                  </h3>
-                  <p className="mt-2.5 leading-relaxed text-ink/85">
-                    {project.approach}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-8">
-                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                  03 — What I built
-                </h3>
-                <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                  {project.results.map((result) => (
+              {meta.length ? (
+                <dl className="mt-7 flex flex-wrap gap-3">
+                  {meta.map((item) => (
                     <div
-                      key={result.label}
-                      className="rounded-2xl border border-line bg-bg/55 p-4"
+                      key={item.label}
+                      className="min-w-[140px] flex-1 rounded-2xl border border-line bg-bg/55 px-4 py-3.5"
                     >
-                      <p className="font-display text-[2.1rem] leading-none tracking-[-0.02em]">
-                        {result.value}
-                      </p>
-                      <p className="mt-2 text-xs leading-snug text-muted">
-                        {result.label}
-                      </p>
+                      <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                        {item.label}
+                      </dt>
+                      <dd className="mt-1.5 text-sm font-semibold leading-snug text-ink">
+                        {item.value}
+                      </dd>
                     </div>
                   ))}
-                </div>
-              </div>
+                </dl>
+              ) : null}
 
-              <div className="mt-8">
-                <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                  Built with
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {project.tech.map((item) => (
-                    <span key={item} className="tag">
-                      {item}
-                    </span>
-                  ))}
+              {project.challenge || project.approach ? (
+                <div className="mt-8 space-y-7">
+                  {project.challenge ? (
+                    <div>
+                      <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                        01 — The challenge
+                      </h3>
+                      <p className="mt-2.5 leading-relaxed text-ink/85">
+                        {project.challenge}
+                      </p>
+                    </div>
+                  ) : null}
+                  {project.approach ? (
+                    <div>
+                      <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                        02 — The approach
+                      </h3>
+                      <p className="mt-2.5 leading-relaxed text-ink/85">
+                        {project.approach}
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
-              </div>
+              ) : null}
+
+              {results.length ? (
+                <div className="mt-8">
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                    03 — What I built
+                  </h3>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    {results.map((result, index) => (
+                      <div
+                        key={result.label ?? index}
+                        className="rounded-2xl border border-line bg-bg/55 p-4"
+                      >
+                        <p className="font-display text-[2.1rem] leading-none tracking-[-0.02em]">
+                          {result.value}
+                        </p>
+                        {result.label ? (
+                          <p className="mt-2 text-xs leading-snug text-muted">
+                            {result.label}
+                          </p>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {tech.length ? (
+                <div className="mt-8">
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                    Built with
+                  </h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {tech.map((item) => (
+                      <span key={item} className="tag">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7">
                 <p className="max-w-xs font-display text-2xl leading-tight">
                   Want details about this project?
                 </p>
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="btn-primary"
-                  >
-                    View repository
-                    <ArrowUpRight size={17} strokeWidth={2.2} />
-                  </a>
+                {deployedLink || repositoryLink ? (
+                  <div className="flex flex-wrap items-center gap-3">
+                    {deployedLink ? (
+                      <a
+                        href={deployedLink}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="btn-primary"
+                      >
+                        Visit project
+                        <ArrowUpRight size={17} strokeWidth={2.2} />
+                      </a>
+                    ) : null}
+                    {repositoryLink ? (
+                      <a
+                        href={repositoryLink}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="btn-primary"
+                      >
+                        View repository
+                        <ArrowUpRight size={17} strokeWidth={2.2} />
+                      </a>
+                    ) : null}
+                  </div>
                 ) : (
                   <a href="#contact" onClick={onClose} className="btn-primary">
                     Let’s talk
