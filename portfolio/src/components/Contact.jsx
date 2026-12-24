@@ -82,8 +82,7 @@ export default function Contact() {
             <Reveal delay={0.08}>
               <p className="mt-7 max-w-lg text-[1.05rem] leading-relaxed text-muted">
                 Whether you have an internship opening, a project idea, or just
-                want to connect, send a message. I read every message myself and
-                usually reply within two working days.
+                want to connect, send a message.
               </p>
             </Reveal>
 

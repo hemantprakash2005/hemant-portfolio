@@ -40,7 +40,7 @@ export default function Toolkit() {
           <Reveal className="lg:col-span-5 lg:justify-self-end" delay={0.1}>
             <p className="max-w-md text-[1.02rem] leading-relaxed text-muted">
               The languages, frameworks, and tools I have used in coursework and
-              projects. I am adding new ones every semester.
+              projects.
             </p>
           </Reveal>
         </div>

@@ -1,13 +1,16 @@
-import { GraduationCap, Sparkles } from 'lucide-react';
-import { achievements, education } from '../data/portfolio';
-import Reveal from './Reveal';
-import { sortByTime } from '../utils/sortByTime';
+import { GraduationCap, Sparkles } from "lucide-react";
+import { achievements, education } from "../data/portfolio";
+import Reveal from "./Reveal";
+import { sortByTime } from "../utils/sortByTime";
 
 export default function Education() {
   const orderedEducation = sortByTime(education);
 
   return (
-    <section id="education" className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28 lg:py-36">
+    <section
+      id="education"
+      className="relative scroll-mt-24 overflow-hidden py-24 sm:py-28 lg:py-36"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-16 h-80 w-80 rounded-full bg-accent/20 blur-[110px]"
@@ -18,13 +21,14 @@ export default function Education() {
           <Reveal className="lg:col-span-7">
             <p className="eyebrow">Education</p>
             <h2 className="display-title mt-5 text-[clamp(2.7rem,5.6vw,5rem)]">
-              The classroom side of <span className="italic text-accent-2">my journey.</span>
+              The classroom side of{" "}
+              <span className="italic text-accent-2">my journey.</span>
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-5 lg:justify-self-end" delay={0.1}>
             <p className="max-w-md text-[1.02rem] leading-relaxed text-muted">
-              Where I study, what I am learning, and the subjects and activities that shape how I
-              build.
+              Where I study, what I am learning, and the subjects and
+              activities.
             </p>
           </Reveal>
         </div>
@@ -32,7 +36,10 @@ export default function Education() {
         <div className="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col gap-4 lg:col-span-8">
             {orderedEducation.map((item, index) => (
-              <Reveal key={`${item.degree}-${item.school}`} delay={index * 0.07}>
+              <Reveal
+                key={`${item.degree}-${item.school}`}
+                delay={index * 0.07}
+              >
                 <article className="group rounded-[28px] border border-line bg-surface p-6 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-soft sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
@@ -46,14 +53,20 @@ export default function Education() {
                         <h3 className="mt-2 font-display text-[1.9rem] leading-[1.02] tracking-[-0.02em] sm:text-[2.3rem]">
                           {item.degree}
                         </h3>
-                        <p className="mt-2 text-sm font-extrabold tracking-tight">{item.school}</p>
+                        <p className="mt-2 text-sm font-extrabold tracking-tight">
+                          {item.school}
+                        </p>
                         {item.location ? (
-                          <p className="mt-0.5 text-sm text-muted">{item.location}</p>
+                          <p className="mt-0.5 text-sm text-muted">
+                            {item.location}
+                          </p>
                         ) : null}
                       </div>
                     </div>
                     {item.score ? (
-                      <span className="tag border-ink/25 text-ink">{item.score}</span>
+                      <span className="tag border-ink/25 text-ink">
+                        {item.score}
+                      </span>
                     ) : null}
                   </div>
 
@@ -91,11 +104,15 @@ export default function Education() {
                 Learning that <span className="italic">sticks.</span>
               </h3>
               <p className="mt-3 text-sm font-medium leading-relaxed text-accent-ink/70">
-                Hackathons, workshops, and club work are where I test new skills with real people.
+                Hackathons, workshops, and club work are where I test new skills
+                with real people.
               </p>
               <ul className="mt-6 space-y-3.5">
                 {achievements.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm font-bold leading-snug">
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm font-bold leading-snug"
+                  >
                     <span
                       aria-hidden="true"
                       className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-ink/60"
