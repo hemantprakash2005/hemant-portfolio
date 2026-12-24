@@ -1,4 +1,5 @@
-import hpProfessionalImage from "./HPprofessionalImage2.png";
+import hpProfessionalImage from "../assets/HPprofessionalImage2.png";
+import HelioTrackCoverImage from "../assets/HelioTrack/CoverImage.png";
 
 // ════════════════════════════════════════════════════════════════════════
 //  PORTFOLIO DATA — EDIT THIS FILE
@@ -194,97 +195,117 @@ export const services = [
 // `visible` decides if the project shows on the website. Set it to false to
 // hide the project from the grid, filters, counts, and year range.
 // `link` is optional. Leave it as "" to hide the "Visit project" link.
+
 export const projects = [
   {
     visible: true,
     id: "helio-track", // must be unique, short, and have no spaces
     title: "HelioTrack: Solar Panel Tracker",
     category: ["Web App", "Hardware Automation"],
-    image: "",
+    image: HelioTrackCoverImage,
     year: "2026",
     tagline:
       "A solar tracking system that optimizes energy capture using a ESP-32 along with web interface for analysis.",
     summary:
-      "Students often miss workshops and exam notices that are spread across notice boards and chat groups. Campus Connect brings them into one simple feed.",
+      "An interactive 3D tracker with an animated daylight cycle, component labels, sensor gauges, and telemetry history. The tracker uses a ESP-32 microcontroller to adjust the panel's angle based on sunlight intensity, and the web interface displays real-time data and historical trends.",
     role: "Hardware",
-    timeline: "4 weeks",
-    team: "Team of 3 for a Web Technologies course",
-    tech: ["React", "Tailwind CSS", "Node.js", "MongoDB"],
+    timeline: "3 weeks",
+    team: "Team of 2",
+    tech: ["React", "Tailwind CSS", "AurdinoIDE", "ESP-32", "3D modeling"],
     challenge:
-      "Event details were scattered across chat groups, PDF notices, and notice boards. Students had no single place to check what was happening that week.",
+      "The solar panel needed to adjust its angle based on sunlight intensity, but the initial design was too slow and inaccurate. We also wanted a web interface to visualize the data and control the tracker remotely.",
     approach:
-      "I designed the event feed and built the responsive front end. My teammates and I added filters for club and category, plus a small admin form so club members could post events without editing code.",
+      "I designed the hardware architecture and decision-making algorithm for the tracker. We used a ESP-32 microcontroller, LDRs, and a servo motor, Gyroscope.",
     results: [
       {
-        value: "3 pages",
-        label: "Home feed, event details, and an admin form",
+        value: "Interactive UI",
+        label: "To display the realtime and historical data of the tracker",
       },
-      { value: "Filters", label: "Browse events by club, category, and date" },
-      { value: "Mobile-first", label: "Designed for phones before desktops" },
+      {
+        value: "Hardware system",
+        label:
+          "ESP-32 with LDRs and servo motor to adjust the panel's angle based on sunlight intensity",
+      },
+      {
+        value: "Selected",
+        label: "We got the 4th position out of 15 teams in our class",
+      },
     ],
     link: "https://github.com/DiwakarSingh16/3D-Helio-Track",
   },
   {
     visible: true,
-    id: "studysync",
-    title: "StudySync",
+    id: "geolens",
+    title: "GeoLens: Geospatial Dataset Search",
     category: ["Web App"],
     image: "",
-    year: "2025",
-    tagline: "A study planner that turns a syllabus into a weekly plan.",
+    year: "2026",
+    tagline:
+      "A system to search geospatial datasets using semantic search and LLMs from various geosatial dataset repositories.",
     summary:
       "A personal project to make exam preparation less stressful. StudySync breaks a syllabus into small tasks and shows where the week’s study time is going.",
-    role: "Solo project — design and development",
-    timeline: "3 weeks",
-    team: "Solo project",
-    tech: ["React", "JavaScript", "Chart.js", "localStorage"],
+    role: "Solo project",
+    timeline: "8 weeks",
+    team: "",
+    tech: [
+      "React",
+      "JavaScript",
+      "FastAPI",
+      "Redis",
+      "OpenStreetMap API",
+      "LLM",
+    ],
     challenge:
-      "I kept making long to-do lists before exams and then losing track of what I had actually finished. I wanted a simple planner that showed my week at a glance.",
+      "The geospatial datasets are scattered across various repositories and it is hard to find the right dataset for a specific task. The existing search methods are not effective and require a lot of manual effort.",
     approach:
-      "I built a planner that splits subjects into topics, lets me move tasks across the week, and records focus sessions. A small dashboard shows total study time and the next deadline without adding pressure.",
+      "I integrated the different geospatial dataset repositories like Google Earth Engine, NASA Earthdata, Copernicus, and USGS Earth Explorer. Fetured it with sematic dataset searching using LLM.",
     results: [
       {
-        value: "Weekly view",
-        label: "Plan tasks across all subjects in one grid",
+        value: "Web App",
+        label: "Iteractive UI",
       },
-      { value: "Focus log", label: "Track study minutes and a daily streak" },
+      { value: "Cstom LLM models", label: "Users can add their own LLM model" },
       {
-        value: "Offline-first",
-        label: "Saves data in the browser with localStorage",
+        value: "Map Preview",
+        label: "Provides the preview of the dataset on the map",
       },
     ],
-    link: "",
+    link: "https://github.com/hemantprakash2005/GeoLens",
   },
   {
     visible: true,
-    id: "campus-fest",
-    title: "Campus Fest Website",
-    category: ["Website"],
+    id: "whatsApp-birthday-automation",
+    title: "WhatsApp Birthday Messaging Automation",
+    category: ["Automation"],
     image: "",
     year: "2025",
-    tagline: "A bold event site for our annual college cultural fest.",
+    tagline:
+      "An automated assistant that sends customized birthday wishes to contacts via WhatsApp Desktop or WhatsAppWeb on their special day.",
     summary:
-      "Our fest needed a site that worked on a phone and looked good in posters and stories. I designed the visual style and built the site with a small team from the design club.",
-    role: "Design lead & front-end developer",
-    timeline: "3 weeks",
-    team: "Design club team of 5",
-    tech: ["HTML", "CSS", "JavaScript", "Figma"],
+      "A CLI based automation that is capable to send birthday messages to saved contacts(from a file) on their birthday. Provides predefined templates as well as LLM generated messages. The messages are sent over WhatsApp Desktop or WhatsApp Web.",
+    role: "Solo Project",
+    timeline: "4 weeks",
+    team: "",
+    tech: ["Python", "WhatsApp Web/Desktop", "OpenAI API"],
     challenge:
-      "Last year’s fest details lived only in social media posts. Students could not find the schedule, event rules, or registration links in one place.",
+      "Sending birthday messages manually can be time-consuming and easy to forget. I wanted to create a system that could automate this process and send personalized messages to my contacts on their birthdays.",
     approach:
-      "I created a warm, poster-like look with big serif type and strong colours. The site groups events by day, links each event to its rules, and includes a simple registration button that the team could update between events.",
+      "I used Python to create a CLI based automation that reads a list of contacts and their birthdays from a file. The system generates personalized messages using predefined templates or LLM generated messages. It then sends the messages via WhatsApp Desktop or WhatsApp Web on the contact's birthday.",
     results: [
       {
-        value: "3 days",
-        label: "Event schedule, rules, and venues in one place",
+        value: "Customized messages",
+        label: "Messages are generated specifically for each contacts",
       },
-      { value: "8 events", label: "Listed with descriptions and rules" },
       {
-        value: "Responsive",
-        label: "Layout checked from small phones to projectors",
+        value: "Deduplicated Messages",
+        label: "Ensures that no contact gets repeated messages",
+      },
+      {
+        value: "Fail-safe messages generation",
+        label: "Enabled with predefined templates in case of LLM failure",
       },
     ],
-    link: "",
+    link: "https://github.com/hemantprakash2005/whatsApp_messengerBot",
   },
   {
     visible: true,
