@@ -13,8 +13,7 @@ export default function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              {profile.role}. Looking for an internship where I can learn and
-              contribute. <br />
+              {profile.role}. <br />
               Based in {profile.location}.
             </p>
           </div>

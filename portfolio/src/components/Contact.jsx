@@ -112,44 +112,7 @@ export default function Contact() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.2} className="mt-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                Find me elsewhere
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {profile.socials.map((social) => {
-                  const external = social.url.startsWith("http");
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.url}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noreferrer noopener" : undefined}
-                      aria-label={social.label}
-                      title={social.label}
-                      className="icon-btn"
-                    >
-                      <SocialIcon name={social.icon} size={17} />
-                    </a>
-                  );
-                })}
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.26} className="mt-8">
-              <div className="flex max-w-md items-start gap-3.5 rounded-2xl border border-line bg-surface/70 p-4">
-                <span className="pulse-dot mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-accent-2" />
-                <div>
-                  <p className="text-sm font-extrabold">
-                    {profile.availability}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
-                    {profile.availabilityNote} · {profile.location} ·{" "}
-                    {profile.timezone}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
+            <Reveal delay={0.2} className="mt-8"></Reveal>
           </div>
 
           {/* Message form */}
@@ -160,11 +123,8 @@ export default function Contact() {
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-[2rem] leading-none tracking-[-0.02em]">
-                  Start a conversation
+                  Let's Connect
                 </h3>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                  Replies in ~2 days
-                </span>
               </div>
 
               <div className="mt-7 grid gap-5 sm:grid-cols-2">

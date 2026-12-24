@@ -52,17 +52,10 @@ export default function Work() {
               <span className="italic text-accent-2">a little easier.</span>
             </h2>
           </Reveal>
-          <Reveal className="lg:col-span-5 lg:justify-self-end" delay={0.1}>
-            <p className="max-w-md text-[1.02rem] leading-relaxed text-muted">
-              A few projects I am proud of — each one a mix of clear thinking,
-              careful design, and clean code. Open a case study to see how it
-              came together.
-            </p>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              {String(publishedProjects.length).padStart(2, "0")} projects
-              {yearRange ? ` · ${yearRange}` : ""}
-            </p>
-          </Reveal>
+          <Reveal
+            className="lg:col-span-5 lg:justify-self-end"
+            delay={0.1}
+          ></Reveal>
         </div>
 
         <Reveal

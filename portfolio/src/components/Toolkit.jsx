@@ -8,10 +8,10 @@ import {
   Server,
   Sparkles,
   Wrench,
-} from 'lucide-react';
-import { certifications, exploring, skillGroups } from '../data/portfolio';
-import Reveal from './Reveal';
-import { sortByTime } from '../utils/sortByTime';
+} from "lucide-react";
+import { certifications, exploring, skillGroups } from "../data/portfolio";
+import Reveal from "./Reveal";
+import { sortByTime } from "../utils/sortByTime";
 
 const icons = { Code2, MonitorSmartphone, Database, PenTool, Server, Wrench };
 
@@ -33,13 +33,14 @@ export default function Toolkit() {
           <Reveal className="lg:col-span-7">
             <p className="eyebrow">Skills</p>
             <h2 className="display-title mt-5 text-[clamp(2.7rem,5.6vw,5rem)]">
-              Tools I use to <span className="italic text-accent-2">learn and build.</span>
+              Tools I use to{" "}
+              <span className="italic text-accent-2">learn and build.</span>
             </h2>
           </Reveal>
           <Reveal className="lg:col-span-5 lg:justify-self-end" delay={0.1}>
             <p className="max-w-md text-[1.02rem] leading-relaxed text-muted">
-              The languages, frameworks, and tools I have used in coursework and projects. I am
-              adding new ones every semester.
+              The languages, frameworks, and tools I have used in coursework and
+              projects. I am adding new ones every semester.
             </p>
           </Reveal>
         </div>
@@ -55,15 +56,20 @@ export default function Toolkit() {
                       <span className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-bg text-ink transition-colors duration-500 group-hover:border-transparent group-hover:bg-accent group-hover:text-accent-ink">
                         <Icon size={19} strokeWidth={2} />
                       </span>
-                      <h3 className="text-lg font-extrabold tracking-tight">{group.title}</h3>
+                      <h3 className="text-lg font-extrabold tracking-tight">
+                        {group.title}
+                      </h3>
                       <span className="ml-auto font-mono text-[10px] text-muted">
-                        {String(group.items.length).padStart(2, '0')}
+                        {String(group.items.length).padStart(2, "0")}
                       </span>
                     </div>
 
                     <ul className="mt-5 grid grid-cols-1 gap-x-4 gap-y-2.5 min-[420px]:grid-cols-2">
                       {group.items.map((item) => (
-                        <li key={item} className="flex items-center gap-2.5 text-sm text-muted">
+                        <li
+                          key={item}
+                          className="flex items-center gap-2.5 text-sm text-muted"
+                        >
                           <span
                             aria-hidden="true"
                             className="h-1 w-1 shrink-0 rounded-full bg-accent-2"
@@ -100,7 +106,7 @@ export default function Toolkit() {
                           </span>
                           <span className="mt-1 block text-xs leading-relaxed text-muted">
                             {cert.issuer}
-                            {cert.year ? ` · ${cert.year}` : ''}
+                            {cert.year ? ` · ${cert.year}` : ""}
                           </span>
                         </span>
                         {cert.link ? (
@@ -128,7 +134,9 @@ export default function Toolkit() {
                             {body}
                           </a>
                         ) : (
-                          <div className="group flex items-start justify-between gap-3">{body}</div>
+                          <div className="group flex items-start justify-between gap-3">
+                            {body}
+                          </div>
                         )}
                       </li>
                     );
@@ -157,9 +165,6 @@ export default function Toolkit() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-5 max-w-xs text-sm font-medium leading-relaxed text-accent-ink/70">
-                  Always learning one new thing. It keeps the work fresh and the ideas honest.
-                </p>
               </div>
             </Reveal>
           </div>

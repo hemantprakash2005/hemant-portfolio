@@ -6,19 +6,6 @@ import WhatsAppAutomationCoverImage from "../assets/WhatsAppMessageAutomation/Co
 // ════════════════════════════════════════════════════════════════════════
 //  PORTFOLIO DATA — EDIT THIS FILE
 // ════════════════════════════════════════════════════════════════════════
-//  This site is set up for a student. Every sample value below is a
-//  placeholder. Replace it with own details.
-//
-//  HOW TO EDIT SAFELY:
-//  1. Change only the text between the quotes "like this".
-//  2. Keep the quotes, commas, brackets [ ], and braces { } in place.
-//  3. Keep the same field names (the words before the colon).
-//  4. Lists look like [ "item 1", "item 2" ]. Add or remove items as needed.
-//  5. Save the file. The page updates by itself while `npm run dev` is on.
-//
-//  TIP: Use your editor's search (Ctrl + F) and search for words like
-//  "Your", "Sample", or "Project" to find placeholders quickly.
-// ════════════════════════════════════════════════════════════════════════
 
 // ────────────────────────────────────────────────────────────────────────
 // 1. PROFILE — name, role, email, links, and intro text
@@ -45,7 +32,7 @@ export const profile = {
   // Small status text shown near the top of the page.
   availability: "Open to internships & collaborations",
   // Extra detail for the contact card.
-  availabilityNote: "Available for summer 2027 internships",
+  availabilityNote: "",
   // current course and batch. Shown under the hero buttons.
   educationLine: "B.Tech in Computer Science · Class of 2027",
 
@@ -133,58 +120,7 @@ export const marqueeItems = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 4. ABOUT — quick numbers, how you learn, and what you enjoy working on
-// ────────────────────────────────────────────────────────────────────────
-// Four cards work best. Change the numbers  real ones.
-// The first card is lime green. Add `suffix: "/10"` to show a smaller unit.
-export const stats = [
-  { value: "9.17", suffix: "/10", label: "Current CGPA" },
-  { value: "10+", label: "Projects built for class and fun" },
-  { value: "3", label: "Hackathons and coding events" },
-  { value: "2027", label: "Expected graduation year" },
-];
-
-// Three short points about how you learn or work. Keep each text to 1–2 lines.
-export const principles = [
-  {
-    number: "01",
-    title: "Ask questions",
-    text: "If I do not understand something, I write it down and ask until it makes sense.",
-  },
-  {
-    number: "02",
-    title: "Build small, then bigger",
-    text: "I start with a tiny working version and improve it one feature at a time.",
-  },
-  {
-    number: "03",
-    title: "Share and review",
-    text: "I show my work early, listen to feedback, and use it to make the next version better.",
-  },
-];
-
-// What you enjoy working on. Three cards fill the row.
-// Supported icons: "MonitorSmartphone", "Code2", "Palette", "Sparkles".
-export const services = [
-  {
-    icon: "MonitorSmartphone",
-    title: "Web development",
-    text: "Responsive pages and small web apps built with React, JavaScript, and Tailwind CSS. Clean layouts, simple state, and mobile-friendly design.",
-  },
-  {
-    icon: "Code2",
-    title: "Problem solving",
-    text: "Data structures, algorithms, and debugging. I enjoy breaking a big problem into small steps and writing code that is easy to read.",
-  },
-  {
-    icon: "Sparkles",
-    title: "Learning by building",
-    text: "Class projects, hackathon prototypes, and self-taught tools. I like trying new ideas, seeing what works, and improving the next version.",
-  },
-];
-
-// ────────────────────────────────────────────────────────────────────────
-// 5. PROJECTS — best class projects, hackathons, or side projects
+// 4. PROJECTS — best class projects, hackathons, or side projects
 // ────────────────────────────────────────────────────────────────────────
 // Filter buttons above the project grid are built from the `category` values
 // used in the projects below. A project can have one category or a list.
@@ -316,7 +252,7 @@ export const projects = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 6. EDUCATION — degrees, schools, scores, and subjects
+// 5. EDUCATION — degrees, schools, scores, and subjects
 // ────────────────────────────────────────────────────────────────────────
 // Newest course first. Copy one block to add another degree or diploma.
 // `coursework` is a list of subjects. Add or remove items freely.
@@ -353,7 +289,7 @@ export const education = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 6b. ACTIVITIES — co-curricular activities and positions of responsibility
+// 5b. ACTIVITIES — co-curricular activities and positions of responsibility
 // ────────────────────────────────────────────────────────────────────────
 // Positions of responsibility. Copy one block to add another position.
 export const responsibilities = [
@@ -419,13 +355,13 @@ export const coCurricular = [
 // Short achievements, activities, or responsibilities in the lime card
 // beside the education cards. Replace these with real ones.
 export const achievements = [
-  "Runner-up at HackQubit-2026, a 24-hour hackathon at RVS College of Engineering & Technology, Jamshedpur, JH",
-  "Attended a workshop on Data Analytics and Machine Learning at IIT Kharagpur",
+  "CGPA 9.1/10 in B.Tech CSE",
   "2nd position in School in CBSE-2023 Board Examination",
+  "2nd position in School in ICSE-2021 Board Examination",
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 7. EXPERIENCE & ACTIVITIES — internships, clubs, hackathons, volunteering
+// 6. EXPERIENCE & ACTIVITIES — internships, clubs, hackathons, volunteering
 // ────────────────────────────────────────────────────────────────────────
 // No internship yet? That is normal. Delete that block and keep clubs,
 // hackathons, volunteering, or class projects as experience.
@@ -496,7 +432,7 @@ export const experience = [
 ];
 
 // ────────────────────────────────────────────────────────────────────────
-// 8. SKILLS — the languages, tools, and subjects you are learning
+// 7. SKILLS — the languages, tools, and subjects you are learning
 // ────────────────────────────────────────────────────────────────────────
 // Keep it honest: list what you have used in a class, project, or course.
 // Supported icons: "Code2", "MonitorSmartphone", "Database", "PenTool",
@@ -561,15 +497,10 @@ export const certifications = [
 ];
 
 // Things you want to learn next. Shown as small tags.
-export const exploring = [
-  "Machine learning",
-  "Generative AI",
-  "Open source",
-  "System design",
-];
+export const exploring = ["Machine learning", "Generative AI", "System design"];
 
 // ────────────────────────────────────────────────────────────────────────
-// 9. CONTACT FORM — choices in the "What is this about?" dropdown
+// 8. CONTACT FORM — choices in the "What is this about?" dropdown
 // ────────────────────────────────────────────────────────────────────────
 // The form opens the visitor's email app. It does not send data by itself.
 export const projectTypes = [
